@@ -389,6 +389,6 @@ EXTRA_PAGES = [
                             SSD_BODY, [("g-hdb2pvt", "HDB to private resale"), ("g-hdb2nl", "HDB to new launch"), ("calculator", "Loan calculator")])),
     dict(key="calculator", url="/loan-calculator", file="loan-calculator.html", h1_short="Home loan calculator",
          title="Home Loan Calculator Singapore 2026: TDSR, MSR & Affordability | Andik Imran",
-         desc="Estimate your maximum home loan from your income using Singapore's TDSR, MSR, LTV and 4% stress-test rules. See your affordable price, downpayment, stamp duty and monthly instalment.",
+         desc="Estimate your maximum home loan in Singapore using TDSR, MSR, LTV and stress-test rules. See your price range, downpayment, stamp duty and instalment.",
          faq=CALC_FAQ, scripts=["calc.js"], body=CALCULATOR),
 ]

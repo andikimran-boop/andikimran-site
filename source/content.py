@@ -105,14 +105,16 @@ def sale_check_form(title="Get your free property report"):
 </div>'''
 
 
-def article_shell(crumb_label, h1, intro, toc, body, related):
+def article_shell(crumb_label, h1, intro, toc, body, related, reviewed=None, reviewed_iso=None):
+    reviewed = reviewed or UPDATED
+    reviewed_iso = reviewed_iso or "2026-11-24"
     toc_html = "".join('<a href="#' + a + '">' + t + "</a>" for a, t in toc)
     rel_html = "".join('<a href="{{L:' + k + '}}">' + t + "</a>" for k, t in related)
     return '''<section class="article-head"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{{L:home}}">Home</a> / <a href="{{L:guides}}">Guides</a> / ''' + crumb_label + '''</nav>
   <h1>''' + h1 + '''</h1>
   <p class="lede">''' + intro + '''</p>
-  <div class="meta"><span>By Andik Imran, CEA R061801F</span><span>Last reviewed ''' + UPDATED + '''</span></div>
+  <div class="meta"><span>By Andik Imran, CEA R061801F</span><span>Last reviewed <time datetime="''' + reviewed_iso + '''">''' + reviewed + '''</time></span></div>
 </div></section>
 <section class="band" style="padding-top:44px"><div class="wrap layout">
   <article class="prose">''' + body + '''
@@ -797,11 +799,11 @@ NOT_FOUND = '''<section class="article-head"><div class="wrap">
 PAGES = [
     dict(key="home", url="/", file="index.html", h1_short="Home",
          title="Andik Imran | PropNex Property Consultant in Singapore (English & Malay)",
-         desc="Hi, I'm Andik, a friendly PropNex property consultant since 2019. Buying, selling or upgrading in Singapore? 100+ families helped, 65+ five-star reviews. Call or WhatsApp +65 8736 8736.",
+         desc="Hi, I'm Andik, a PropNex property consultant since 2019. Buying, selling or upgrading in Singapore? 100+ families helped, 65+ five-star Google reviews.",
          body=HOME, faq=HOME_FAQ),
     dict(key="about", url="/about", file="about.html", h1_short="About Andik Imran",
          title="About Andik Imran | PropNex Associate Group Director, Singapore",
-         desc="Andik Imran: PropNex property consultant since 2019, top rookie and top producer every year since, 100+ families helped, 65+ five-star reviews. Career, skills, credentials and track record.",
+         desc="Andik Imran, PropNex property consultant since 2019: top rookie, top producer every year since, 100+ families helped. Credentials and track record.",
          body=ABOUT),
     dict(key="reviews", url="/reviews", file="reviews.html", h1_short="Reviews",
          title="Reviews & Client Stories | Andik Imran, PropNex",
@@ -817,7 +819,7 @@ PAGES = [
          body=NEW_LAUNCH, faq=NL_FAQ),
     dict(key="guides", url="/guides", file="guides/index.html", h1_short="Guides",
          title="Guides for HDB Sellers & Upgraders in Singapore | Andik Imran",
-         desc="Plain-English guides on upgrading after MOP, selling an inherited HDB flat (faraid), selling during a divorce and rightsizing. Written by PropNex agent Andik Imran.",
+         desc="Plain-English guides on upgrading after MOP, inherited HDB flats (faraid), selling during a divorce and rightsizing, by PropNex agent Andik Imran.",
          body=GUIDES),
     dict(key="g-upgrade", url="/guides/upgrading-from-hdb-after-mop", file="guides/upgrading-from-hdb-after-mop.html",
          h1_short="Upgrading from your HDB after MOP: sell first or buy first?", crumbs=[("guides", "Guides")],
@@ -831,7 +833,7 @@ PAGES = [
     dict(key="g-faraid", url="/guides/inherited-hdb-flat-faraid", file="guides/inherited-hdb-flat-faraid.html",
          h1_short="Selling an inherited HDB flat: faraid, wills and what to do first", crumbs=[("guides", "Guides")],
          title="Selling an Inherited HDB Flat in Singapore: Faraid, Wills & Steps",
-         desc="A parent has passed on and left an HDB flat. Joint tenancy vs tenancy-in-common, faraid and the Syariah Court Inheritance Certificate, probate, HDB eligibility and how the sale works.",
+         desc="A parent has passed on and left an HDB flat. Joint tenancy vs tenancy-in-common, faraid and the Inheritance Certificate, probate and how the sale works.",
          article=dict(published="2026-11-24", modified="2026-11-24"), faq=FARAID_FAQ,
          body=article_shell("Inherited flat &amp; faraid", "Selling an inherited HDB flat: faraid, wills and what to do first",
                             "When a parent passes on, the flat raises hard questions. Here's the order to take them in, and how to keep the family together while you do.",
@@ -849,7 +851,7 @@ PAGES = [
     dict(key="g-rightsize", url="/guides/rightsizing-hdb-flat", file="guides/rightsizing-hdb-flat.html",
          h1_short="Rightsizing your HDB when the kids have moved out", crumbs=[("guides", "Guides")],
          title="Rightsizing Your HDB Flat in Singapore: Options, Schemes & Timing",
-         desc="Kids moved out? Rightsizing options (smaller resale, 2-room Flexi, Community Care Apartments), the Silver Housing Bonus, condo-to-HDB rules and how to move only once.",
+         desc="Kids moved out? Rightsizing options (smaller resale, 2-room Flexi, Community Care Apartments), the Silver Housing Bonus and how to move only once.",
          article=dict(published="2026-11-24", modified="2026-11-24"), faq=RIGHTSIZE_FAQ,
          body=article_shell("Rightsizing", "Rightsizing your HDB when the kids have moved out",
                             "How to free up cash, cut the upkeep and stay close to family, without moving twice.",
@@ -868,13 +870,22 @@ from content_estates import ESTATE_PAGES, ESTATES
 from content_malay import MALAY_PAGES
 from content_articles import ARTICLES
 
+import datetime as _dt
+
+
+def _nice_date(iso):
+    d = _dt.date.fromisoformat(iso)
+    return f"{d.day} {d.strftime('%B %Y')}"
+
+
 ARTICLE_PAGES = []
 for _a in ARTICLES:
     ARTICLE_PAGES.append(dict(
         key="a-" + _a["slug"], url="/guides/" + _a["slug"], file="guides/" + _a["slug"] + ".html",
         h1_short=_a["h1"], crumbs=[("guides", "Guides")], title=_a["title"], desc=_a["desc"],
         article=dict(published=_a["published"], modified=_a.get("modified", _a["published"])), faq=_a.get("faq") or None,
-        body=article_shell(_a["crumb"], _a["h1"], _a["intro"], _a.get("toc", []), _a["body"], _a.get("related", [("guides", "All guides")]))))
+        body=article_shell(_a["crumb"], _a["h1"], _a["intro"], _a.get("toc", []), _a["body"], _a.get("related", [("guides", "All guides")]),
+                          reviewed=_nice_date(_a.get("modified", _a["published"])), reviewed_iso=_a.get("modified", _a["published"]))))
 _cards = "".join(
     '<a class="card situation" href="{{L:a-' + _a["slug"] + '}}"><p class="who">' + _a["published"] + '</p><h3>' + _a["h1"] + '</h3><p>' + _a["intro"] + '</p><span class="more">Read →</span></a>'
     for _a in ARTICLES[:12])

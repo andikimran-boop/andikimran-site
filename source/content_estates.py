@@ -210,7 +210,7 @@ HUB = '''<section class="article-head"><div class="wrap">
 
 ESTATE_PAGES = [dict(key="estates", url="/property-agent", file="property-agent/index.html", h1_short="Estate guides",
                      title="Property Agent by Estate: Yishun, Punggol, Sengkang, Tampines, Pasir Ris | Andik Imran",
-                     desc="Estate guides from PropNex consultant Andik Imran: what makes Yishun, Punggol, Sengkang, Tampines and Pasir Ris unique, who each suits, and what buyers look for.",
+                     desc="Estate guides from PropNex consultant Andik Imran: what makes Yishun, Punggol, Sengkang, Tampines and Pasir Ris unique and what buyers look for.",
                      body=HUB)]
 for e in ESTATES:
     n = e["name"]
@@ -218,5 +218,5 @@ for e in ESTATES:
         key=e["key"], url="/property-agent/" + e["slug"], file="property-agent/" + e["slug"] + ".html",
         h1_short="Property agent in " + n, crumbs=[("estates", "Estates")], area=n,
         title="Property Agent in " + n + " | Andik Imran, PropNex",
-        desc="Looking for the best property agent in " + n + "? Andik Imran (PropNex, since 2019, 65+ five-star reviews) shares what makes " + n + " unique, what buyers look for, and a free property report. Call or WhatsApp +65 8736 8736.",
+        desc="Looking for the best property agent in " + n + "? Andik Imran (PropNex, 65+ five-star reviews) on what buyers look for here, plus a free property report.",
         faq=e["faq"], body=estate_body(e)))

@@ -3,7 +3,7 @@
    python3 build.py prod     -> ../site     (clean URLs, deploy to Vercel)
    python3 build.py preview  -> ../preview  (relative .html links, for previewing anywhere)
 """
-import json, os, re, sys, shutil, html
+import datetime, json, os, re, sys, shutil, html
 from urllib.parse import quote
 from content import PAGES, SITE
 
@@ -122,11 +122,16 @@ def footer(cur_file):
   </div>
   <div class="legal">
     Andik Imran, Associate Group Director · CEA Reg. No. R061801F &nbsp;|&nbsp; Mirta Syazanna, Associate Director · CEA Reg. No. R070524E<br>
-    PropNex Realty Pte Ltd · CEA Licence No. L3008022J<br>
+    PropNex Realty Pte Ltd · CEA Licence No. L3008022J · <a href="https://www.cea.gov.sg/consumers/engaging-a-property-agent/check-if-your-property-agent-is-registered/" rel="noopener">Verify us on the CEA Public Register</a><br>
     General information only, not legal, tax or financial advice. HDB, CPF and bank rules change, so we check every case against the rules in force at the time. © 2026 Andik Imran.
   </div>
 </div></footer>
 <a class="wa-float" href="{wa("Hi Andik, I found you through your website.")}" aria-label="WhatsApp Andik">{CHAT_ICON.replace('class="ico"', '')}</a>'''
+
+
+# AI search and answer engines we welcome (GEO). Listed explicitly so they are never caught by a blanket rule.
+AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+           "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot"]
 
 
 def person_graph():
@@ -139,13 +144,33 @@ def person_graph():
             "jobTitle": "Associate Group Director",
             "url": url,
             "image": DOMAIN + "/img/andik-imran.webp",
-            "worksFor": {"@type": "RealEstateAgent", "name": "PropNex Realty Pte Ltd"},
+            "worksFor": {"@id": url + "#propnex"},
             "knowsLanguage": ["English", "Malay"],
             "spouse": {"@type": "Person", "name": "Mirta Syazanna"},
             "knowsAbout": ["HDB resale", "HDB upgrading", "New launch condominiums", "CPF housing rules", "Faraid and inherited HDB flats", "Property marketing"],
             "award": ["Top Rookie, PropNex (2019)", "PropNex Ambassador"],
             "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "CEA-registered salesperson R061801F", "recognizedBy": {"@type": "GovernmentOrganization", "name": "Council for Estate Agencies"}},
+            "identifier": {"@type": "PropertyValue", "propertyID": "CEA Registration No.", "value": "R061801F"},
+            "memberOf": {"@id": url + "#propnex"},
             "sameAs": SITE["same_as"],
+        },
+        {
+            "@type": "Person",
+            "@id": url + "#mirta",
+            "name": "Mirta Syazanna",
+            "jobTitle": "Associate Director",
+            "worksFor": {"@id": url + "#propnex"},
+            "spouse": {"@id": url + "#andik"},
+            "knowsLanguage": ["English", "Malay"],
+            "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "CEA-registered salesperson R070524E", "recognizedBy": {"@type": "GovernmentOrganization", "name": "Council for Estate Agencies"}},
+            "identifier": {"@type": "PropertyValue", "propertyID": "CEA Registration No.", "value": "R070524E"},
+        },
+        {
+            "@type": "RealEstateAgent",
+            "@id": url + "#propnex",
+            "name": "PropNex Realty Pte Ltd",
+            "url": "https://www.propnex.com",
+            "identifier": {"@type": "PropertyValue", "propertyID": "CEA Licence No.", "value": "L3008022J"},
         },
         {
             "@type": "RealEstateAgent",
@@ -156,6 +181,8 @@ def person_graph():
             "telephone": "+65 8736 8736",
             "priceRange": "$$",
             "founder": {"@id": url + "#andik"},
+            "employee": [{"@id": url + "#andik"}, {"@id": url + "#mirta"}],
+            "parentOrganization": {"@id": url + "#propnex"},
             "address": {"@type": "PostalAddress", "addressLocality": "Singapore", "addressCountry": "SG"},
             "areaServed": {"@type": "Country", "name": "Singapore"},
             "knowsLanguage": ["English", "Malay"],
@@ -210,7 +237,7 @@ def page_schema(p):
 def faq_html(faq):
     out = ['<div class="faq">']
     for q, a in faq:
-        out.append(f"<details><summary>{html.escape(q)}</summary><div><p>{a}</p></div></details>")
+        out.append(f"<details><summary><h3 class=\"faq-q\">{html.escape(q)}</h3></summary><div><p>{a}</p></div></details>")
     out.append("</div>")
     return "".join(out)
 
@@ -285,7 +312,7 @@ def main():
         with open(dest, "w") as fh:
             fh.write(render(p))
     if MODE == "prod":
-        today = "2026-11-24"
+        today = datetime.date.today().isoformat()
         urls = "".join(
             f"<url><loc>{DOMAIN}{p['url']}</loc><lastmod>{p.get('article', {}).get('modified', today)}</lastmod></url>\n"
             for p in PAGES if not p.get("noindex")
@@ -293,7 +320,7 @@ def main():
         open(os.path.join(OUT, "sitemap.xml"), "w").write(
             f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
         open(os.path.join(OUT, "robots.txt"), "w").write(
-            f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+            "".join(f"User-agent: {bot}\nAllow: /\n\n" for bot in AI_BOTS) + f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
         open(os.path.join(OUT, "llms.txt"), "w").write(SITE["llms"])
         open(os.path.join(OUT, "vercel.json"), "w").write(json.dumps({
             "cleanUrls": True,
