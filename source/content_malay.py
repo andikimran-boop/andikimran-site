@@ -71,5 +71,5 @@ MALAY_PAGE = '''<section class="article-head"><div class="wrap split">
 MALAY_PAGES = [dict(
     key="malay", url="/malay-property-agent", file="malay-property-agent.html", h1_short="Malay property agent in Singapore",
     title="Malay Property Agent in Singapore | Andik Imran, PropNex",
-    desc="Looking for a Malay-speaking property agent in Singapore? Andik Imran (PropNex, since 2019) helps families buy, sell and upgrade, including faraid cases. Bahasa Melayu or English. WhatsApp +65 8736 8736.",
+    desc="Looking for a Malay-speaking property agent in Singapore? Andik Imran (PropNex, since 2019) helps families buy, sell and upgrade, including faraid cases.",
     faq=MALAY_FAQ, body=MALAY_PAGE)]
