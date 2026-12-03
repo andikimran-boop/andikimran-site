@@ -24,6 +24,7 @@ SITE = {
 - [SAFE Upgrading Plan](https://andikimran.com/safe-upgrading-plan): his method for upgrading without financial stretch
 - [Free property report](https://andikimran.com/sale-check): free estimate of sale price and cash proceeds via WhatsApp
 - [New launch](https://andikimran.com/new-launch): planning an HDB-to-condo/EC upgrade
+- [Wynwood Grand EC](https://andikimran.com/new-launch/wynwood-grand): CDL's Woodlands Drive 17 EC, eligibility check and preview booking
 - [Reviews](https://andikimran.com/reviews): client stories and Google reviews
 - [About](https://andikimran.com/about): background and credentials
 - [Malay property agent](https://andikimran.com/malay-property-agent): Malay-speaking help for buying, selling, upgrading and faraid cases
@@ -563,6 +564,9 @@ NEW_LAUNCH = '''<section class="article-head"><div class="wrap split">
     </ul>
   </div>
 </div></section>
+<section class="band paper" style="padding-top:0"><div class="wrap">
+  <a class="card situation wg-launch" href="{{L:wynwood}}"><p class="who">Launching now · Preview 11 Dec 2026</p><h3>Wynwood Grand EC, Woodlands</h3><p>CDL's 430-home executive condo near Woodlands South MRT. Check your eligibility, plan your HDB sale and book a preview slot.</p><span class="more">See Wynwood Grand →</span></a>
+</div></section>
 <section class="band"><div class="wrap split rev">
   <div class="prose">
     <h2>Sell your HDB and buy your new launch with one agent</h2>
@@ -869,6 +873,7 @@ PAGES = [
 from content_extra import EXTRA_PAGES
 from content_estates import ESTATE_PAGES, ESTATES
 from content_malay import MALAY_PAGES
+from content_wynwood import WYNWOOD_PAGES
 from content_articles import ARTICLES
 
 import datetime as _dt
@@ -893,7 +898,9 @@ _cards = "".join(
 for _p in PAGES:
     if _p["key"] == "guides":
         _p["body"] = _p["body"].replace("[[ARTICLES]]", ('  <h2 style="margin-top:56px">Latest articles</h2>\n  <div class="grid g3" style="margin-top:20px">' + _cards + '</div>\n') if ARTICLES else "")
-PAGES[-1:-1] = EXTRA_PAGES + ESTATE_PAGES + MALAY_PAGES + ARTICLE_PAGES
+for _p in WYNWOOD_PAGES:
+    _p["body"] = _p["body"].replace("[[SKYLINE]]", SKYLINE)
+PAGES[-1:-1] = EXTRA_PAGES + ESTATE_PAGES + MALAY_PAGES + WYNWOOD_PAGES + ARTICLE_PAGES
 
 for _p in PAGES:
     _p["body"] = _p["body"].replace("{{GR}}", SITE["google_reviews"])
