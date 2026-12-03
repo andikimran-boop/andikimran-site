@@ -15,7 +15,88 @@
 #     related=[("g-upgrade", "Upgrading after MOP"), ("calculator", "Loan calculator")],
 # )
 
+from content_extra import tl, table
+
 ARTICLES = [
+    dict(
+        slug="how-long-to-sell-hdb-flat",
+        published="2026-12-03",
+        title="How Long to Sell an HDB Flat? 2026 Timeline for Upgraders",
+        desc="Selling an HDB flat takes about 4 to 6 months: 1 to 3 months to find a buyer, then about 3 months from OTP to completion. Every step, plus how upgraders time it.",
+        h1="How long does it take to sell an HDB flat?",
+        crumb="How long to sell an HDB flat",
+        intro="The step-by-step HDB selling timeline for 2026, and how to time it if you're upgrading to a bigger HDB, condo or new launch.",
+        toc=[("answer", "Short answer"), ("timeline", "The timeline at a glance"), ("mop", "Step 1: MOP"),
+             ("intent", "Step 2: Intent to Sell"), ("buyer", "Step 3: Finding a buyer"), ("otp", "Step 4: The OTP"),
+             ("application", "Step 5: Resale application"), ("completion", "Step 6: Completion"),
+             ("upgrade", "Upgrading? Choose your order"), ("help", "Plan your sale")],
+        body="""<div class="answer" id="answer"><b>Short answer</b>Selling an HDB flat takes about <strong>4 to 6 months</strong> in total. Expect 1 to 3 months to find a buyer, then about 3 months from granting the Option to Purchase (OTP) to completion. Before you can grant an OTP, you must register an Intent to Sell and wait at least 7 days.</div>
+  <p>This is one of the first questions sellers ask me, especially families who are upgrading and need to know when they can move. Here's how the timeline really works, step by step.</p>
+  <h2 id="timeline">The HDB selling timeline at a glance</h2>
+  """ + tl([
+      ("Before you start", "Check your MOP and plan your next home", None, "5 years for most flats, 10 years for Plus and Prime flats.", None),
+      ("Day 0, then a 7-day wait", "Register your Intent to Sell", None, "Free on the HDB Flat Portal and valid for 12 months.", None),
+      ("1 to 3 months", "Price, list and hold viewings", None, "The stage you control most. Price and presentation decide how long it takes.", None, True),
+      ("Up to 21 days", "Grant the OTP", None, "The buyer pays an Option Fee of $1 to $1,000 and has 21 calendar days to exercise.", [("You receive: option fee", False)]),
+      ("About 2 to 4 weeks", "Submit the resale application", None, "Both sides submit their parts within 7 calendar days of each other, then HDB reviews.", None),
+      ("About 8 weeks after HDB accepts", "Completion", None, "Your loan is paid off, CPF is refunded with interest, you receive the cash balance and hand over the keys.", [("You receive: sale proceeds", False)], True),
+  ]) + table(["Stage", "Typical time"], [
+      ["Intent to Sell", "At least 7 days before the OTP"],
+      ["Finding a buyer", "1 to 3 months"],
+      ["OTP period", "Up to 21 days"],
+      ["Resale application", "About 2 to 4 weeks"],
+      ["Completion", "About 8 weeks after HDB accepts"],
+      ["<b>Total</b>", "<b>About 4 to 6 months</b>"],
+  ]) + """
+  <h2 id="mop">Step 1: Make sure you can sell (MOP)</h2>
+  <p>You can only sell after your Minimum Occupation Period (MOP). For most flats it's 5 years. Plus and Prime flats have a 10-year MOP. When you register your Intent to Sell, HDB tells you straight away whether you're eligible.</p>
+  <p>This is also the time to plan your next home. If you're upgrading, decide now whether you'll sell first or buy first, because that choice changes your whole timeline.</p>
+  <h2 id="intent">Step 2: Register your Intent to Sell (7-day wait)</h2>
+  <p>Log in to the HDB Flat Portal with Singpass and register your Intent to Sell. It's free and valid for 12 months. You must wait at least 7 days before you can grant an OTP, so I always get my sellers to register before we start serious marketing. That way you never lose a keen buyer to the waiting period.</p>
+  <h2 id="buyer">Step 3: Find a buyer (1 to 3 months)</h2>
+  <p>This is the only stage where you really control the time. Four things decide how fast it goes:</p>
+  <ul>
+    <li><b>Price.</b> Priced in line with recent transactions, most flats get serious offers within weeks. Priced too high, they sit.</li>
+    <li><b>Location and the flat itself.</b> Being near the MRT, schools and amenities helps, and so does a good floor or view.</li>
+    <li><b>Marketing.</b> Good photos and video, and reaching the right buyers.</li>
+    <li><b>Buyer readiness.</b> Buyers who already have their HDB Flat Eligibility (HFE) letter can move fast.</li>
+  </ul>
+  <div class="note"><b>From our own sales:</b> of the last 10 flats we sold in Tampines and Pasir Ris, most received an OTP within 6 weeks of listing.</div>
+  <h2 id="otp">Step 4: Grant the Option to Purchase (up to 21 days)</h2>
+  <p>When you agree on a price, you grant the buyer HDB's prescribed OTP. The buyer pays an Option Fee of $1 to $1,000. The OTP lasts 21 calendar days, including weekends and public holidays, and expires at 4pm on the last day. During this time you can't sell to anyone else. The Option Fee and Option Exercise Fee together can't exceed $5,000.</p>
+  <h2 id="application">Step 5: Submit the resale application</h2>
+  <p>After the buyer exercises the OTP, you both agree when to submit the resale application. Once one side submits, the other must submit within 7 calendar days, or the application is cancelled. Then both parties endorse documents and HDB reviews the case.</p>
+  <h2 id="completion">Step 6: Completion (about 8 weeks)</h2>
+  <p>Completion is about 8 weeks after HDB accepts the resale application. If you need more time to move out, you can arrange a temporary extension of stay with your buyer, for up to 3 months after completion.</p>
+  <h2 id="upgrade">Upgrading to a bigger HDB, condo or new launch? Choose your order</h2>
+  <p>For upgraders, the question isn't only how long the sale takes. It's how to avoid two problems: having nowhere to stay, or paying for two homes at once. There are two main routes.</p>
+  """ + table(["", "Sell HDB first, then buy", "Buy first, sell HDB later"], [
+      ["How it works", "Sell your HDB, bridge with an extension of stay or a short rental, then buy with your CPF refund and cash proceeds", "Buy your next home after MOP, then sell your HDB within 6 months"],
+      ["Bigger HDB", "No ABSD", "No ABSD. Sell your current flat within 6 months of completing the new purchase"],
+      ["Condo or new launch", "No ABSD if your HDB is sold first", "Married Singaporean couples pay ABSD upfront, then claim it back if the HDB is sold within 6 months (for a new launch, counted from TOP)"],
+      ["Good for", "Knowing your exact budget", "Moving only once and locking in the home you want"],
+      ["Watch out for", "You may move twice, or miss a launch you like", "You need cash or CPF for two homes, plus ABSD for private, and you sell under a deadline"],
+  ]) + """
+  <p>Which route fits depends on your cash, CPF, loan eligibility and how much risk you're comfortable with. With every client, we run the move through my <a href="{{L:safe}}">SAFE check</a> first:</p>
+  <ul>
+    <li><b>S – Sale pays for it:</b> the downpayment and costs come from your sale proceeds and CPF, not your family's savings.</li>
+    <li><b>A – Aside first:</b> an emergency fund comes out of the sale before we decide how much home you buy.</li>
+    <li><b>F – Four years covered:</b> four years of the new mortgage covered by your CPF and the cash buffer from your sale, not your salary.</li>
+    <li><b>E – Even if rates rise:</b> we test your repayments at higher interest rates, so a rate hike is an inconvenience, not a crisis.</li>
+  </ul>
+  <p>If any one fails, we wait. Not forever, just not yet. It's the same check Mirta and I used before leaving our own 3-room BTO. For the full step-by-step on each route, see my timelines for <a href="{{L:g-hdb2hdb}}">HDB to HDB</a>, <a href="{{L:g-hdb2pvt}}">HDB to private resale</a> and <a href="{{L:g-hdb2nl}}">HDB to new launch</a>.</p>
+  <h2 id="help">Plan your sale</h2>
+  <p>Rules can change, so check the latest on HDB's and IRAS's websites for your own case before you commit.</p>
+  <div class="note"><b>Planning to sell and upgrade?</b> Get a free <a href="{{L:salecheck}}">Sale Check</a> on WhatsApp: what your flat could sell for, how much cash you'd keep after the CPF refund, and a timeline built around your next home.</div>""",
+        faq=[
+            ("Can I sell my HDB flat after 5 years?", "Yes, once you've met your Minimum Occupation Period (MOP). For most flats the MOP is 5 years. Plus and Prime flats have a 10-year MOP. You can check your exact MOP date when you register an Intent to Sell on the HDB Flat Portal."),
+            ("Can I sell my HDB flat without an agent?", "Yes. HDB lets owners sell on their own through the HDB Flat Portal. You handle pricing, listings, viewings, negotiation, the OTP and the resale application yourself. An agent mainly helps with pricing, reaching more buyers, negotiating and timing your sale with your next home. That last part matters most if you're upgrading."),
+            ("How long is the HDB Intent to Sell valid?", "12 months. It must still be valid when you grant the OTP and when you submit the resale application. Registering is free, and you must wait at least 7 days after registering before you can grant an OTP."),
+            ("How long is an HDB Option to Purchase valid?", "21 calendar days, including weekends and public holidays, expiring at 4pm on the last day. During this time you can't sell to anyone else."),
+            ("What happens if I sell my HDB flat after age 55 or 65?", "You can still sell. If you're 55 or older, your CPF housing refund first tops up your Retirement Account to the Full Retirement Sum. Any balance stays in your Ordinary Account, and from 55 you can choose to withdraw it in cash. If you're planning to move to a smaller home, see my <a href=\"{{L:g-rightsize}}\">rightsizing guide</a>."),
+        ],
+        related=[("g-upgrade", "Upgrading after MOP: sell first or buy first"), ("safe", "The SAFE plan"), ("salecheck", "Free Sale Check")],
+    ),
     dict(
         slug="cpf-accrued-interest-never-sell",
         published="2026-12-02",

@@ -38,6 +38,7 @@ SITE = {
 - [HDB to private resale timeline, ABSD and SSD](https://andikimran.com/guides/hdb-to-private-resale-timeline)
 - [HDB to new launch timeline and progressive payments](https://andikimran.com/guides/hdb-to-new-launch-timeline)
 - [Seller's Stamp Duty (SSD) rates and calculator](https://andikimran.com/guides/sellers-stamp-duty-ssd)
+- [How long to sell an HDB flat: 2026 timeline](https://andikimran.com/guides/how-long-to-sell-hdb-flat)
 
 ## Estate guides
 - [Property agent in Yishun](https://andikimran.com/property-agent/yishun)
