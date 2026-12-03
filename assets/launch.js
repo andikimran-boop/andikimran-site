@@ -107,7 +107,7 @@
       const lead = { project: PROJECT, home_type: pick('beds'), name: txt('name'), mobile: m.slice(0, 4) + ' ' + m.slice(4),
         wa_link: 'https://wa.me/65' + m, preview: 'Asked by WhatsApp bot', check: checkSummary, ref,
         submitted_at: new Date().toLocaleString('en-SG', { timeZone: 'Asia/Singapore' }), page: location.href };
-      if (LEAD_HOOK) { try { fetch(LEAD_HOOK, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(lead) }); } catch (x) {} }
+      if (LEAD_HOOK) { try { fetch(LEAD_HOOK, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(lead) }).catch(() => {}); } catch (x) {} }
       const msg = 'Hi Andik, I\'m ' + lead.name + '. Please send me the ' + PROJECT + ' e-brochure.\n' +
         'Looking for: ' + lead.home_type + '\n' +
         (checkSummary ? 'My check: ' + checkSummary + '\n' : '') + '(Ref: ' + ref + ')';
