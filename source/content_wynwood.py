@@ -35,13 +35,11 @@ WG_FAQ = [
 
 WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{L:home}}">Home</a> / <a href="{{L:newlaunch}}">New launch</a> / Wynwood Grand</nav>
     <p class="kicker">New EC by CDL · Woodlands Drive 17</p>
     <h1>Wynwood Grand EC. <em>Upgrade now, stay in your HDB while it's built.</em></h1>
     <p class="lede">Planning to move from your HDB to Wynwood Grand? Before the preview, I'll check you're eligible, work out what your HDB sale can pay for and book your slot. You walk into the showflat already knowing your budget.</p>
     <div class="btns">
       <a class="btn primary" href="#book">''' + CHAT + '''Book a preview slot</a>
-      <a class="btn ghost" href="#eligible">Am I eligible?</a>
     </div>
     <ul class="wg-dates">
       <li><span>Preview</span><b>11 Dec 2026</b></li>
@@ -66,8 +64,7 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
   <div class="split" style="margin-top:48px;align-items:start">
     <div>
       <h3>Unit mix</h3>
-      <p>Most homes are 3-bedroom + study and 4-bedroom layouts, the sizes most HDB upgraders are looking for. Prices are released at the preview.</p>
-      <a class="btn ghost" href="{{WA:Hi Andik, please send me the Wynwood Grand price list when it's out.}}">Send me the price list</a>
+      <p>Most homes are 3-bedroom + study and 4-bedroom layouts, the sizes most HDB upgraders are looking for. Prices are released at the preview. Book a slot and I'll send you the price list the moment it's out.</p>
     </div>
     <div>
       <table class="tbl stack"><thead><tr><th>Type</th><th class="num">Size (sqft)</th><th class="num">Homes</th></tr></thead>
@@ -92,7 +89,7 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
     <div><span class="letter">F</span><h3>Four years covered</h3><p>Four years of the new loan covered by CPF and your sale buffer.</p></div>
     <div><span class="letter">E</span><h3>Even if rates rise</h3><p>Repayments tested at higher rates, so a hike doesn't hurt.</p></div>
   </div>
-  <div class="btns"><a class="btn ghost" href="{{L:safe}}">How the SAFE plan works</a><a class="btn ghost" href="{{L:chencharu}}">Compare: Chencharu Central Residences</a></div>
+  <div class="btns"><a class="btn primary" href="#book">''' + CHAT + '''Book a preview slot</a></div>
   <p class="fine" style="margin-top:18px">A planning framework, not a guarantee. Your numbers depend on your sale price, loan and CPF.</p>
 </div></section>
 
@@ -123,7 +120,7 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
     <div class="wg-result" aria-live="polite" hidden>
       <p class="wg-verdict"></p>
       <ul class="wg-notes"></ul>
-      <a class="btn wa wg-send" href="#">''' + CHAT + '''Send my result to Andik</a>
+      <a class="btn primary wg-send" href="#book">''' + CHAT + '''Book my preview slot</a>
       <button class="wg-again" type="button">Start again</button>
     </div>
   </div>
@@ -137,7 +134,7 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
     <li><p class="when">2027 to 2030 · Construction</p><h3>Stay in your HDB</h3><p>Progressive payments start small and rise as the project is built. Your family's routine doesn't change.</p></li>
     <li class="key"><p class="when">About 2030 · Keys</p><h3>Collect your keys, then sell your HDB</h3><p>You have 6 months from key collection. We start preparing the sale early so your proceeds land when you need them and you move only once.</p></li>
   </ol>
-  <p>Every payment, in order: <a href="{{L:g-hdb2nl}}">HDB to new launch timeline</a>.</p>
+  <div class="btns"><a class="btn primary" href="#book">''' + CHAT + '''Book a preview slot</a></div>
 </div></section>
 
 <section class="band paper"><div class="wrap">
@@ -163,7 +160,7 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
       <li>We meet you at the showflat and walk you through it</li>
       <li>No fee for you: the developer pays our commission</li>
     </ul>
-    <div class="btns"><a class="btn ghost" href="{{L:reviews}}">Read client stories</a></div>
+    <div class="btns"><a class="btn primary" href="#book">''' + CHAT + '''Book a preview slot</a></div>
   </div>
 </div></section>
 
@@ -171,7 +168,6 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
   <div>
     <h2>Book your Wynwood Grand preview</h2>
     <p class="lede">Tell me when suits you and where you live now. I'll confirm your slot on WhatsApp and send the price list once it's out.</p>
-    <p>Prefer to call? <a href="tel:+6587368736">+65 8736 8736</a></p>
   </div>
   <div class="check">
     <h3>Preview booking</h3>
@@ -218,5 +214,5 @@ WYNWOOD_PAGES = [
          h1_short="Wynwood Grand EC", crumbs=[("newlaunch", "New launch")],
          title="Wynwood Grand EC | Preview 11 Dec, Eligibility & Booking | Andik Imran",
          desc="Wynwood Grand EC by CDL at Woodlands Drive 17: 430 homes, 3 to 5 bedrooms. Check your EC eligibility, plan your HDB sale and book a preview slot.",
-         body=WYNWOOD, faq=WG_FAQ, scripts=["launch.js"]),
+         body=WYNWOOD, faq=WG_FAQ, scripts=["launch.js"], landing=True),
 ]

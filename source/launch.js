@@ -20,7 +20,13 @@
     if (/tiktok\./i.test(r)) return P + '-T';
     return P + '-D';
   })();
-  const track = (method) => { try { (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', lead_method: method, lead_ref: ref }); } catch (x) {} };
+  // Only a booking counts as a lead (one conversion). The eligibility check is a step on the way, tracked separately.
+  const push = (event, method) => {
+    try { (window.dataLayer = window.dataLayer || []).push({ event, lead_method: method, lead_ref: ref }); } catch (x) {}
+    if (window.gtag) { try { window.gtag('event', event, { lead_method: method, lead_ref: ref }); } catch (x) {} }
+  };
+  const track = (method) => push('generate_lead', method);
+  let checkSummary = '';
 
   // ---------- eligibility check
   const elig = document.querySelector('form.wg-elig');
@@ -58,11 +64,8 @@
         : '<b>A few things to sort out first.</b> It\'s not necessarily a no. Let\'s look at it together:';
       box.querySelector('.wg-notes').innerHTML = (ok ? notes : stop.concat(notes)).map((t) => '<li>' + t + '</li>').join('');
       const summary = Object.keys(LABEL).map((k) => LABEL[k][a[k]]).join(', ');
-      const msg = 'Hi Andik, I did the Wynwood Grand eligibility check: ' + summary + '. ' +
-        (ok ? 'Looks eligible. Can you help me book a preview slot?' : 'Can you help me check my options?') + ' (Ref: ' + ref + ')';
-      const send = box.querySelector('.wg-send');
-      send.href = waLink(msg);
-      send.onclick = () => track('launch_eligibility');
+      checkSummary = summary + (ok ? '' : ' (needs a check)');
+      push('eligibility_done', 'ec_check');
       elig.hidden = true; box.hidden = false;
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
@@ -84,6 +87,7 @@
       const msg = 'Hi Andik, I\'m ' + v('name') + '. I\'d like to book a ' + PROJECT + ' preview slot.\n' +
         'When: ' + v('when') + '\n' +
         'Living in: ' + v('home') + (v('estate') ? ' in ' + v('estate') : '') + '\n' +
+        (checkSummary ? 'My check: ' + checkSummary + '\n' : '') +
         'My number: ' + mobile.slice(0, 4) + ' ' + mobile.slice(4) + '\n(Ref: ' + ref + ')';
       const url = waLink(msg);
       track('launch_preview');
@@ -132,9 +136,8 @@
       box.querySelector('.wg-verdict').innerHTML = verdict;
       box.querySelector('.wg-notes').innerHTML = notes.map((t) => '<li>' + t + '</li>').join('');
       const summary = Object.keys(LABEL).map((k) => LABEL[k][a[k]]).join(', ');
-      const send = box.querySelector('.wg-send');
-      send.href = waLink('Hi Andik, I did the ' + PROJECT + ' upgrade check: ' + summary + '. Can you help me plan it and book a preview slot? (Ref: ' + ref + ')');
-      send.onclick = () => track('launch_eligibility');
+      checkSummary = summary;
+      push('eligibility_done', 'condo_check');
       pc.hidden = true; box.hidden = false;
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });

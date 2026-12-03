@@ -17,7 +17,10 @@ SITE = {
     "analytics": """<!-- Google Tag Manager -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NSGKZRQ4');</script>
-<!-- End Google Tag Manager -->""",
+<!-- End Google Tag Manager -->
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MQCKYB8YJ7"></script>
+<script>gtag('js',new Date());gtag('config','G-MQCKYB8YJ7');</script>""",
     "llms": """# Andik Imran — property agent, Singapore
 
 > Andik Imran is a PropNex property agent (Associate Group Director, CEA Reg. R061801F) in Singapore. Agent since 2019, 100+ families helped to sell, buy and rent, 65+ five-star Google reviews. He helps people buy, sell and rent homes across Singapore, in English and Malay: first-time buyers, HDB upgraders, new launch buyers and rightsizers, and he specialises in complicated cases: inherited flats and faraid, estate sales, divorce and rightsizing. He works with his wife Mirta Syazanna (CEA Reg. R070524E) as Homes with AIMS. Contact: WhatsApp +65 8736 8736.

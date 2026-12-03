@@ -79,6 +79,25 @@ def header(cur_key, cur_file):
 </div></header>'''
 
 
+def landing_header(cur_file):
+    return f'''<header class="top lp-top"><div class="wrap">
+  <span class="brand">Andik Imran<small>Property Consultant · PropNex</small></span>
+  <span class="brand-pnx"><img src="{img_src("propnex-logo.png", cur_file)}" alt="PropNex Realty" height="28"><span>PropNex</span></span>
+  <a class="btn primary lp-cta" href="#book">Book a preview slot</a>
+</div></header>'''
+
+
+def landing_footer(cur_file):
+    return f'''<footer class="lp-foot"><div class="wrap">
+  <div class="legal" style="border:0;margin:0;padding:0">
+    Andik Imran, Associate Group Director · CEA Reg. No. R061801F &nbsp;|&nbsp; Mirta Syazanna, Associate Director · CEA Reg. No. R070524E<br>
+    PropNex Realty Pte Ltd · CEA Licence No. L3008022J · +65 8736 8736<br>
+    Not the developer's official website. General information only, not legal, tax or financial advice. © 2026 Andik Imran.
+  </div>
+</div></footer>
+<a class="lp-sticky" href="#book">Book a preview slot</a>'''
+
+
 def footer(cur_file):
     L = lambda k: link(k, cur_file)
     return f'''<footer><div class="wrap">
@@ -281,11 +300,11 @@ def render(p):
 {analytics}
 </head>
 <body>
-{header(p["key"], f)}
+{landing_header(f) if p.get("landing") else header(p["key"], f)}
 <main id="main">
 {body}
 </main>
-{footer(f)}
+{landing_footer(f) if p.get("landing") else footer(f)}
 <script src="{asset("site.js", f)}" defer></script>{extra}
 </body>
 </html>

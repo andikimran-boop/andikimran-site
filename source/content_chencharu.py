@@ -18,13 +18,11 @@ CC_FAQ = [
 
 CHENCHARU = '''<section class="hero wg-hero"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{L:home}}">Home</a> / <a href="{{L:newlaunch}}">New launch</a> / Chencharu Central Residences</nav>
     <p class="kicker">New private condo · Chencharu Close, Yishun</p>
     <h1>Chencharu Central Residences. <em>Condo living, hawker centre downstairs.</em></h1>
     <p class="lede">An integrated condo near Khatib MRT, with a bus interchange, hawker centre and mall planned right below. Before the preview, I'll check how ABSD and your HDB sale work for you, so you walk in knowing your budget.</p>
     <div class="btns">
       <a class="btn primary" href="#book">''' + CHAT + '''Book a preview slot</a>
-      <a class="btn ghost" href="#eligible">Can I keep my HDB?</a>
     </div>
     <ul class="wg-dates">
       <li><span>Preview (target)</span><b>16 Jan 2027</b></li>
@@ -51,7 +49,7 @@ CHENCHARU = '''<section class="hero wg-hero"><div class="wrap hero-grid">
     <div class="card"><h3>Hawker centre and mall</h3><p>A hawker centre and retail mall are planned below the homes, so dinner and groceries start at the lift lobby.</p></div>
     <div class="card"><h3>Built by a consortium</h3><p>Evia Real Estate, Gamuda Land and Ho Lee Group won the site from HDB in 2025.</p></div>
   </div>
-  <p class="fine" style="margin-top:16px">From the developer's pre-launch information as at December 2026. Unit mix, sizes, facilities and dates may change until the official brochure is out. <a href="{{WA:Hi Andik, please send me the Chencharu Central Residences price list and floor plans when they're out.}}">Get the price list and floor plans when they're released</a>.</p>
+  <p class="fine" style="margin-top:16px">From the developer's pre-launch information as at December 2026. Unit mix, sizes, facilities and dates may change until the official brochure is out. Book a slot and I'll send you the price list and floor plans the moment they're out.</p>
 </div></section>
 
 <section class="band dark"><div class="wrap">
@@ -69,7 +67,7 @@ CHENCHARU = '''<section class="hero wg-hero"><div class="wrap hero-grid">
     <div><span class="letter">F</span><h3>Four years covered</h3><p>Four years of the new loan covered by CPF and your sale buffer.</p></div>
     <div><span class="letter">E</span><h3>Even if rates rise</h3><p>Repayments tested at higher rates, so a hike doesn't hurt.</p></div>
   </div>
-  <div class="btns"><a class="btn ghost" href="{{L:safe}}">How the SAFE plan works</a><a class="btn ghost" href="{{L:wynwood}}">Compare: Wynwood Grand EC</a></div>
+  <div class="btns"><a class="btn primary" href="#book">''' + CHAT + '''Book a preview slot</a></div>
   <p class="fine" style="margin-top:18px">A planning framework, not a guarantee. Your numbers depend on your sale price, loan and CPF.</p>
 </div></section>
 
@@ -97,7 +95,7 @@ CHENCHARU = '''<section class="hero wg-hero"><div class="wrap hero-grid">
     <div class="pc-result wg-result" aria-live="polite" hidden>
       <p class="wg-verdict"></p>
       <ul class="wg-notes"></ul>
-      <a class="btn wa wg-send" href="#">''' + CHAT + '''Send my result to Andik</a>
+      <a class="btn primary wg-send" href="#book">''' + CHAT + '''Book my preview slot</a>
       <button class="wg-again" type="button">Start again</button>
     </div>
   </div>
@@ -111,7 +109,7 @@ CHENCHARU = '''<section class="hero wg-hero"><div class="wrap hero-grid">
     <li><p class="when">During construction</p><h3>Stay in your HDB</h3><p>Progressive payments start small and rise as the project is built. Your family's routine doesn't change.</p></li>
     <li class="key"><p class="when">At TOP</p><h3>Sell your HDB within 6 months, get your ABSD back</h3><p>We start preparing the sale early, so it completes in time for the refund and you move only once.</p></li>
   </ol>
-  <p>Every payment, in order: <a href="{{L:g-hdb2nl}}">HDB to new launch timeline</a>.</p>
+  <div class="btns"><a class="btn primary" href="#book">''' + CHAT + '''Book a preview slot</a></div>
 </div></section>
 
 <section class="band paper"><div class="wrap">
@@ -121,7 +119,7 @@ CHENCHARU = '''<section class="hero wg-hero"><div class="wrap hero-grid">
     <div class="card"><h3>Schools</h3><p>Peiying Primary is a short walk away, with Naval Base Primary and Secondary, Chung Cheng High (Yishun) and Orchid Park Secondary nearby.</p></div>
     <div class="card"><h3>Daily life</h3><p>The planned hawker centre and mall downstairs, Northpoint City and Wisteria Mall nearby, and Yishun Neighbourhood Park and the reservoirs for weekends.</p></div>
   </div>
-  <p class="fine" style="margin-top:16px">Distances vary by block and route. Check school distances on OneMap and the MOE website before you rely on them for registration. Thinking of selling a flat in the area first? See <a href="{{L:e-yishun}}">my Yishun page</a>.</p>
+  <p class="fine" style="margin-top:16px">Distances vary by block and route. Check school distances on OneMap and the MOE website before you rely on them for registration.</p>
 </div></section>
 
 <section class="band"><div class="wrap split">
@@ -137,7 +135,7 @@ CHENCHARU = '''<section class="hero wg-hero"><div class="wrap hero-grid">
       <li>We meet you at the showflat and walk you through it</li>
       <li>No fee for you: the developer pays our commission</li>
     </ul>
-    <div class="btns"><a class="btn ghost" href="{{L:reviews}}">Read client stories</a></div>
+    <div class="btns"><a class="btn primary" href="#book">''' + CHAT + '''Book a preview slot</a></div>
   </div>
 </div></section>
 
@@ -145,7 +143,6 @@ CHENCHARU = '''<section class="hero wg-hero"><div class="wrap hero-grid">
   <div>
     <h2>Book your Chencharu Central Residences preview</h2>
     <p class="lede">Tell me when suits you and where you live now. I'll confirm your slot on WhatsApp and send the price list once it's out.</p>
-    <p>Prefer to call? <a href="tel:+6587368736">+65 8736 8736</a></p>
   </div>
   <div class="check">
     <h3>Preview booking</h3>
@@ -192,5 +189,5 @@ CHENCHARU_PAGES = [
          h1_short="Chencharu Central Residences", crumbs=[("newlaunch", "New launch")],
          title="Chencharu Central Residences | Yishun Condo Preview & ABSD Check | Andik Imran",
          desc="Chencharu Central Residences: 875-home integrated condo at Chencharu Close, Yishun, near Khatib MRT. Check ABSD and your HDB sale, and book a preview slot.",
-         body=CHENCHARU, faq=CC_FAQ, scripts=["launch.js"]),
+         body=CHENCHARU, faq=CC_FAQ, scripts=["launch.js"], landing=True),
 ]

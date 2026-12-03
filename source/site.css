@@ -323,3 +323,16 @@ footer a:hover{color:#7FD3F7}
 .wg-again{background:none;border:0;color:var(--teal);font:600 15px var(--sans);margin-top:12px;cursor:pointer;width:100%;padding:8px}
 .wg-launch{border-left:5px solid var(--gold)}
 .wg-launch .who{color:var(--teal);font-weight:700}
+
+/* landing pages: one goal, no exits */
+.lp-top .wrap{gap:16px}
+.lp-top .brand-pnx{margin-right:auto}
+.lp-cta{min-height:44px;padding:0 20px}
+.lp-foot{padding:34px 0 96px}
+.lp-sticky{display:none}
+@media (max-width:760px){
+  .lp-cta{display:none}
+  .lp-sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;min-height:54px;align-items:center;justify-content:center;border-radius:999px;background:var(--teal);color:#fff;font:700 17px var(--sans);text-decoration:none;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+  .lp-sticky:hover{color:#fff}
+}
+@media (max-width:520px){.lp-top .brand-pnx{display:inline-flex}}
