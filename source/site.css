@@ -312,8 +312,8 @@ footer a:hover{color:#7FD3F7}
 .wg-facts .card span{font-size:14px;color:var(--muted);font-weight:600}
 .wg-facts .card b{font:800 clamp(28px,3vw,36px)/1.1 var(--serif);color:var(--forest);margin:6px 0 6px}
 .wg-facts .card p{font-size:15.5px;color:var(--muted)}
-.wg-elig fieldset{border:0;padding:0;margin:0 0 14px}
-.wg-elig legend{font-weight:600;font-size:15.5px;margin-bottom:8px;padding:0;color:var(--ink)}
+.wg-elig fieldset,.pc-check fieldset{border:0;padding:0;margin:0 0 14px}
+.wg-elig legend,.pc-check legend{font-weight:600;font-size:15.5px;margin-bottom:8px;padding:0;color:var(--ink)}
 .wg-elig .seg{margin-bottom:4px}
 .wg-result .wg-verdict{font-size:17px}
 .wg-result .wg-verdict b{display:block;color:var(--forest);font-size:20px;margin-bottom:4px}
