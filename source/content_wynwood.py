@@ -58,8 +58,8 @@ def brochure_form(project, ref, beds, dates):
 
 WG_FAQ = [
     ("Is Wynwood Grand an EC?", "Yes. Wynwood Grand is a 99-year leasehold executive condominium by City Developments Limited (CDL) at Woodlands Drive 17, District 25, with 430 homes from three to five bedrooms."),
-    ("When is the preview and when can I book?", "The preview is scheduled from 11 December 2026 and booking is targeted for 16 January 2027. The developer can move these dates, so I'll message you if anything changes."),
-    ("How much are the units?", "Prices are released at the preview. Get the e-brochure and I'll send you the price list as soon as it's out, together with what your HDB sale could fund."),
+    ("When is the preview and when can I book?", "The showflat opens to the public on 11 December 2026. E-applications run from 11 to 27 December, prices are released on 14 and 15 January 2027, and booking day is 16 January 2027. The developer can move these dates, so I'll message you if anything changes."),
+    ("How much are the units?", "Prices are released on 14 and 15 January 2027. Get the e-brochure and I'll send you the price list as soon as it's out, together with what your HDB sale could fund."),
     ("I own an HDB flat. Can I still buy?", "Usually yes, if you've finished your MOP and meet the EC rules. You keep living in your flat while Wynwood Grand is built, then sell it within 6 months of collecting your EC keys. We plan that sale early so you move once."),
     ("What is the income ceiling for an EC?", "$16,000 a month for the household when you buy from the developer. If you're above it, tell me and we'll look at other options together."),
     ("Do I pay you anything?", "No. For new launches the developer pays my commission, so my help costs you nothing, including the planning of your HDB sale timeline."),
@@ -74,9 +74,9 @@ WYNWOOD = '''<section class="lp-hero"><img class="lp-hero-bg" src="https://s3.ap
       <a class="btn primary" href="#book">''' + CHAT + '''Get the e-brochure</a>
     </div>
     <ul class="wg-dates">
-      <li><span>Preview</span><b>11 Dec 2026</b></li>
-      <li><span>Booking (target)</span><b>16 Jan 2027</b></li>
-      <li><span>Est. completion</span><b>2030</b></li>
+      <li><span>Showflat opens</span><b>11 Dec 2026</b></li>
+      <li><span>E-application</span><b>11 to 27 Dec</b></li>
+      <li><span>Booking day</span><b>16 Jan 2027</b></li>
     </ul>
     <p class="lp-by">With Andik &amp; Mirta, PropNex · 100+ HDB families helped since 2019</p>
   </div></div><p class="lp-ai">Artist's impression</p></section>
@@ -96,7 +96,7 @@ WYNWOOD = '''<section class="lp-hero"><img class="lp-hero-bg" src="https://s3.ap
   <div class="split" style="margin-top:48px;align-items:start">
     <div>
       <h3>Unit mix</h3>
-      <p>Most homes are 3-bedroom + study and 4-bedroom layouts, the sizes most HDB upgraders are looking for. Prices are released at the preview. Get the e-brochure and I'll send you the price list the moment it's out.</p>
+      <p>Most homes are 3-bedroom + study and 4-bedroom layouts, the sizes most HDB upgraders are looking for. Prices are released on 14 and 15 January 2027. Get the e-brochure and I'll send you the price list the moment it's out.</p>
     </div>
     <div>
       <table class="tbl stack"><thead><tr><th>Type</th><th class="num">Size (sqft)</th><th class="num">Homes</th></tr></thead>
@@ -161,8 +161,8 @@ WYNWOOD = '''<section class="lp-hero"><img class="lp-hero-bg" src="https://s3.ap
 <section class="band"><div class="wrap">
   <div class="section-head"><h2>Your move, step by step</h2><p class="lede">From the preview to your keys, here's what happens and when your HDB comes into it.</p></div>
   <ol class="tl" style="max-width:760px">
-    <li class="key"><p class="when">Dec 2026 · Preview</p><h3>See the showflat with your numbers ready</h3><p>Price list, unit shortlist and a SAFE check on your budget, before you fall in love with a layout.</p></li>
-    <li class="key"><p class="when">From 16 Jan 2027 · Booking</p><h3>Book your unit</h3><p>The booking fee and downpayment follow the developer's schedule. Part can come from CPF; we plan the cash part with you.</p></li>
+    <li class="key"><p class="when">11 to 27 Dec 2026 · Showflat and e-application</p><h3>See the showflat with your numbers ready, then apply</h3><p>Unit shortlist and a SAFE check on your budget, before you fall in love with a layout. Submit your e-application by 27 December.</p></li>
+    <li class="key"><p class="when">14 to 16 Jan 2027 · Prices and booking day</p><h3>Book your unit</h3><p>Prices are released on 14 and 15 January, and booking day is 16 January. The booking fee and downpayment follow the developer's schedule. Part can come from CPF; we plan the cash part with you.</p></li>
     <li><p class="when">2027 to 2030 · Construction</p><h3>Stay in your HDB</h3><p>Progressive payments start small and rise as the project is built. Your family's routine doesn't change.</p></li>
     <li class="key"><p class="when">About 2030 · Keys</p><h3>Collect your keys, then sell your HDB</h3><p>You have 6 months from key collection. We start preparing the sale early so your proceeds land when you need them and you move only once.</p></li>
   </ol>
@@ -203,7 +203,7 @@ WYNWOOD = '''<section class="lp-hero"><img class="lp-hero-bg" src="https://s3.ap
     <p class="lede">Four quick questions and it comes straight to your WhatsApp.</p>
     <ul class="ticks lp-ticks"><li>Floor plans and unit mix</li><li>Site plan and facilities</li><li>Price list as soon as it's released</li></ul>
   </div>
-  ''' + brochure_form("Wynwood Grand", "WG", ['3-bedroom', '4-bedroom', '5-bedroom', 'Not sure yet'], ['Preview weekend, 11 to 13 Dec', 'A weekday after 11 Dec', 'Weekend of 19 to 20 Dec', 'Brochure first, decide later']) + '''
+  ''' + brochure_form("Wynwood Grand", "WG", ['3-bedroom', '4-bedroom', '5-bedroom', 'Not sure yet'], ['Opening weekend, 11 to 13 Dec', 'A weekday after 11 Dec', 'Weekend of 19 to 20 Dec', 'Brochure first, decide later']) + '''
 </div></section>
 
 <section class="band paper"><div class="wrap prose" style="max-width:860px">
@@ -215,7 +215,7 @@ WYNWOOD = '''<section class="lp-hero"><img class="lp-hero-bg" src="https://s3.ap
 WYNWOOD_PAGES = [
     dict(key="wynwood", url="/new-launch/wynwood-grand", file="new-launch/wynwood-grand.html",
          h1_short="Wynwood Grand EC", crumbs=[("newlaunch", "New launch")],
-         title="Wynwood Grand EC | E-Brochure, Floor Plans & Eligibility | Andik Imran",
+         title="Wynwood Grand EC | Showflat 11 Dec, E-Brochure & Floor Plans | Andik Imran",
          desc="Wynwood Grand EC by CDL at Woodlands Drive 17: 430 homes, 3 to 5 bedrooms. Get the e-brochure and floor plans on WhatsApp and check your EC eligibility.",
          body=WYNWOOD, faq=WG_FAQ, scripts=["launch.js"], landing=True),
 ]
