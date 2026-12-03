@@ -23,8 +23,8 @@ def seg(name, items):
         '<label><input type="radio" name="' + name + '" value="' + v + '"><span>' + t + '</span></label>' for v, t in items) + '</div>'
 
 
-def brochure_form(project, ref, beds, dates):
-    """One question at a time: home type, name, WhatsApp, preview date. Ends in a WhatsApp to 8736 8736 (WhatChimp)
+def brochure_form(project, ref, beds):
+    """One question at a time: home type, name, WhatsApp (the WhatChimp bot then asks about a showflat visit). Ends in a WhatsApp to 8736 8736 (WhatChimp)
     and a copy to the Make lead webhook (email alert)."""
     radios = lambda name, items: "".join('<label><input type="radio" name="' + name + '" value="' + v + '"><span>' + v + '</span></label>' for v in items)
     return """<div class="check">
@@ -40,10 +40,6 @@ def brochure_form(project, ref, beds, dates):
       <div class="lp-step" data-step="3" hidden>
         <label class="lp-q" for="lp-mobile">Hi <span class="lp-nm"></span>, what's your WhatsApp number? I'll send the e-brochure there.</label>
         <div class="field"><input id="lp-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="e.g. 9123 4567"></div>
-      </div>
-      <div class="lp-step" data-step="4" hidden>
-        <p class="lp-q">When would you like to view the showflat?</p>
-        <div class="seg lp-col">""" + radios("visit", dates) + """</div>
       </div>
       <p class="err" role="alert"></p>
       <div class="lp-nav"><button class="lp-back" type="button" hidden>Back</button><button class="btn primary lp-next" type="submit" hidden>Next</button></div>
@@ -203,7 +199,7 @@ WYNWOOD = '''<section class="lp-hero"><img class="lp-hero-bg" src="https://s3.ap
     <p class="lede">Four quick questions and it comes straight to your WhatsApp.</p>
     <ul class="ticks lp-ticks"><li>Floor plans and unit mix</li><li>Site plan and facilities</li><li>Price list as soon as it's released</li></ul>
   </div>
-  ''' + brochure_form("Wynwood Grand", "WG", ['3-bedroom', '4-bedroom', '5-bedroom', 'Not sure yet'], ['Opening weekend, 11 to 13 Dec', 'A weekday after 11 Dec', 'Weekend of 19 to 20 Dec', 'Brochure first, decide later']) + '''
+  ''' + brochure_form("Wynwood Grand", "WG", ['3-bedroom', '4-bedroom', '5-bedroom', 'Not sure yet']) + '''
 </div></section>
 
 <section class="band paper"><div class="wrap prose" style="max-width:860px">

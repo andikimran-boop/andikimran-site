@@ -72,7 +72,7 @@
     box.querySelector('.wg-again').addEventListener('click', () => { elig.reset(); box.hidden = true; elig.hidden = false; });
   }
 
-  // ---------- e-brochure form: home type, name, WhatsApp, preview date. Ends in WhatsApp to 8736 8736 (WhatChimp)
+  // ---------- e-brochure form: home type, name, WhatsApp (the WhatChimp bot asks about the showflat visit). Ends in WhatsApp to 8736 8736 (WhatChimp)
   // and a copy to the Make lead webhook, which emails Andik.
   const LEAD_HOOK = 'https://hook.eu1.make.com/behhtu1zhznscgj86duodqck7d3mqles';   // Make: "New launch brochure leads to email"
   const steps = document.querySelector('form.lp-steps');
@@ -90,7 +90,8 @@
       cur = n;
       all.forEach((s) => { s.hidden = Number(s.dataset.step) !== n; });
       back.hidden = n === 1;
-      next.hidden = n === 1 || n === 4;      // steps 1 and 4 advance on tap
+      next.hidden = n === 1;                 // step 1 advances on tap
+      next.textContent = n === 3 ? 'Send me the e-brochure' : 'Next';
       steps.querySelector('.lp-nm').textContent = txt('name').split(' ')[0];
       err.textContent = '';
       const f = steps.querySelector('.lp-step[data-step="' + n + '"] input:not([type=radio])'); if (f) f.focus();
@@ -99,18 +100,16 @@
       if (n === 1 && !pick('beds')) return 'Please pick one.';
       if (n === 2 && !txt('name')) return 'Please tell me your name.';
       if (n === 3 && !/^[89]\d{7}$/.test(mobile())) return 'Please enter a Singapore mobile number (8 digits, starting with 8 or 9).';
-      if (n === 4 && !pick('visit')) return 'Please pick one.';
       return '';
     };
     const finish = () => {
       const m = mobile();
       const lead = { project: PROJECT, home_type: pick('beds'), name: txt('name'), mobile: m.slice(0, 4) + ' ' + m.slice(4),
-        wa_link: 'https://wa.me/65' + m, preview: pick('visit'), check: checkSummary, ref,
+        wa_link: 'https://wa.me/65' + m, preview: 'Asked by WhatsApp bot', check: checkSummary, ref,
         submitted_at: new Date().toLocaleString('en-SG', { timeZone: 'Asia/Singapore' }), page: location.href };
       if (LEAD_HOOK) { try { fetch(LEAD_HOOK, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(lead) }); } catch (x) {} }
       const msg = 'Hi Andik, I\'m ' + lead.name + '. Please send me the ' + PROJECT + ' e-brochure.\n' +
         'Looking for: ' + lead.home_type + '\n' +
-        'Showflat: ' + lead.preview + '\n' +
         (checkSummary ? 'My check: ' + checkSummary + '\n' : '') + '(Ref: ' + ref + ')';
       const url = waLink(msg);
       track('launch_brochure');
@@ -120,12 +119,11 @@
     };
     back.addEventListener('click', () => show(cur - 1));
     steps.querySelectorAll('input[name="beds"]').forEach((r) => r.addEventListener('change', () => setTimeout(() => show(2), 160)));
-    steps.querySelectorAll('input[name="visit"]').forEach((r) => r.addEventListener('change', () => setTimeout(finish, 160)));
     steps.addEventListener('submit', (e) => {
       e.preventDefault();
       const problem = check(cur);
       if (problem) { err.textContent = problem; return; }
-      if (cur < 4) show(cur + 1);
+      if (cur < 3) show(cur + 1); else finish();
     });
   }
 
