@@ -72,53 +72,60 @@
     box.querySelector('.wg-again').addEventListener('click', () => { elig.reset(); box.hidden = true; elig.hidden = false; });
   }
 
-  // ---------- e-brochure form: one question at a time, ends in WhatsApp to 8736 8736
+  // ---------- e-brochure form: home type, name, WhatsApp, preview date. Ends in WhatsApp to 8736 8736 (WhatChimp)
+  // and a copy to the Make lead webhook, which emails Andik.
+  const LEAD_HOOK = 'https://hook.eu1.make.com/behhtu1zhznscgj86duodqck7d3mqles';   // Make: "New launch brochure leads to email"
   const steps = document.querySelector('form.lp-steps');
   if (steps) {
     const err = steps.querySelector('.err');
     const done = steps.parentElement.querySelector('.done');
-    const prog = steps.querySelector('.lp-prog b');
     const back = steps.querySelector('.lp-back');
     const next = steps.querySelector('.lp-next');
     const all = [...steps.querySelectorAll('.lp-step')];
     let cur = 1;
-    const val = (n) => { const el = steps.elements[n]; if (!el) return ''; if (el.value !== undefined && !(el instanceof RadioNodeList)) return el.value.trim(); const c = steps.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ''; };
-    const first = () => val('name').split(' ')[0];
+    const txt = (n) => { const el = steps.querySelector('input[name="' + n + '"]:not([type=radio])'); return el ? el.value.trim() : ''; };
+    const pick = (n) => { const c = steps.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ''; };
+    const mobile = () => txt('mobile').replace(/\D/g, '').replace(/^65(?=\d{8}$)/, '');
     const show = (n) => {
       cur = n;
       all.forEach((s) => { s.hidden = Number(s.dataset.step) !== n; });
-      prog.textContent = n; back.hidden = n === 1;
-      next.textContent = n === 4 ? 'Send me the e-brochure' : 'Next';
-      steps.querySelector('.lp-nm').textContent = first();
+      back.hidden = n === 1;
+      next.hidden = n === 1 || n === 4;      // steps 1 and 4 advance on tap
+      steps.querySelector('.lp-nm').textContent = txt('name').split(' ')[0];
       err.textContent = '';
       const f = steps.querySelector('.lp-step[data-step="' + n + '"] input:not([type=radio])'); if (f) f.focus();
     };
-    const mobile = () => val('mobile').replace(/\D/g, '').replace(/^65(?=\d{8}$)/, '');
     const check = (n) => {
-      if (n === 1 && !val('name')) return 'Please tell me your name.';
-      if (n === 2 && !val('beds')) return 'Please pick one.';
+      if (n === 1 && !pick('beds')) return 'Please pick one.';
+      if (n === 2 && !txt('name')) return 'Please tell me your name.';
       if (n === 3 && !/^[89]\d{7}$/.test(mobile())) return 'Please enter a Singapore mobile number (8 digits, starting with 8 or 9).';
-      if (n === 4 && !val('visit')) return 'Please pick one.';
+      if (n === 4 && !pick('visit')) return 'Please pick one.';
       return '';
     };
-    back.addEventListener('click', () => show(cur - 1));
-    steps.querySelectorAll('.lp-auto input').forEach((r) => r.addEventListener('change', () => setTimeout(() => show(3), 180)));
-    steps.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const problem = check(cur);
-      if (problem) { err.textContent = problem; return; }
-      if (cur < 4) { show(cur + 1); return; }
+    const finish = () => {
       const m = mobile();
-      const msg = 'Hi Andik, I\'m ' + val('name') + '. Please send me the ' + PROJECT + ' e-brochure.\n' +
-        'Looking for: ' + val('beds') + '\n' +
-        'Showflat visit: ' + val('visit') + '\n' +
-        (checkSummary ? 'My check: ' + checkSummary + '\n' : '') +
-        'My number: ' + m.slice(0, 4) + ' ' + m.slice(4) + '\n(Ref: ' + ref + ')';
+      const lead = { project: PROJECT, home_type: pick('beds'), name: txt('name'), mobile: m.slice(0, 4) + ' ' + m.slice(4),
+        wa_link: 'https://wa.me/65' + m, preview: pick('visit'), check: checkSummary, ref,
+        submitted_at: new Date().toLocaleString('en-SG', { timeZone: 'Asia/Singapore' }), page: location.href };
+      if (LEAD_HOOK) { try { fetch(LEAD_HOOK, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(lead) }); } catch (x) {} }
+      const msg = 'Hi Andik, I\'m ' + lead.name + '. Please send me the ' + PROJECT + ' e-brochure.\n' +
+        'Looking for: ' + lead.home_type + '\n' +
+        'Showflat: ' + lead.preview + '\n' +
+        (checkSummary ? 'My check: ' + checkSummary + '\n' : '') + '(Ref: ' + ref + ')';
       const url = waLink(msg);
       track('launch_brochure');
       steps.style.display = 'none';
       if (done) { done.classList.add('show'); done.querySelector('.wg-open').href = url; }
-      location.href = url;
+      setTimeout(() => { location.href = url; }, 250);   // let the webhook call leave first
+    };
+    back.addEventListener('click', () => show(cur - 1));
+    steps.querySelectorAll('input[name="beds"]').forEach((r) => r.addEventListener('change', () => setTimeout(() => show(2), 160)));
+    steps.querySelectorAll('input[name="visit"]').forEach((r) => r.addEventListener('change', () => setTimeout(finish, 160)));
+    steps.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const problem = check(cur);
+      if (problem) { err.textContent = problem; return; }
+      if (cur < 4) show(cur + 1);
     });
   }
 

@@ -141,7 +141,7 @@ CHENCHARU = '''<section class="lp-hero"><img class="lp-hero-bg" src="https://s3.
     <p class="lede">Four quick questions and it comes straight to your WhatsApp.</p>
     <ul class="ticks lp-ticks"><li>Floor plans and unit mix</li><li>Site plan and facilities</li><li>Price list as soon as it's released</li></ul>
   </div>
-  ''' + brochure_form("Chencharu Central Residences", "CC", ['2-bedroom', '3-bedroom', '4-bedroom', '5-bedroom', 'Not sure yet']) + '''
+  ''' + brochure_form("Chencharu Central Residences", "CC", ['2-bedroom', '3-bedroom', '4-bedroom', '5-bedroom', 'Not sure yet'], ['Preview weekend, from 16 Jan', 'A weekday after 16 Jan', 'Before booking day, 30 Jan', 'Brochure first, decide later']) + '''
 </div></section>
 
 <section class="band paper"><div class="wrap prose" style="max-width:860px">

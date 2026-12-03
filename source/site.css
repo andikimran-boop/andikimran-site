@@ -336,7 +336,7 @@ footer a:hover{color:#7FD3F7}
   .lp-sticky:hover{color:#fff}
 }
 @media (max-width:520px){.lp-top .brand-pnx{display:inline-flex}}
-.lp-prog{font-size:14px;color:var(--muted);margin:0 0 10px}
+.lp-col{flex-direction:column}.lp-col span{width:100%;justify-content:flex-start}
 .lp-q{display:block;font:700 21px/1.3 var(--serif);color:var(--forest);margin:0 0 14px}
 .lp-step .seg span{min-height:50px;font-size:16px}
 .lp-nav{display:flex;gap:10px;align-items:center}
@@ -366,3 +366,4 @@ footer a:hover{color:#7FD3F7}
 .lp-gallery figcaption{font-size:13.5px;color:var(--muted);padding:10px 14px}
 .lp-map{border-radius:22px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px;background:var(--soft)}
 .lp-map iframe{display:block;width:100%;height:clamp(300px,42vw,440px);border:0}
+.lp-col label{width:100%}

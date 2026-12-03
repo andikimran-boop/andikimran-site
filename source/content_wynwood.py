@@ -23,39 +23,38 @@ def seg(name, items):
         '<label><input type="radio" name="' + name + '" value="' + v + '"><span>' + t + '</span></label>' for v, t in items) + '</div>'
 
 
-def brochure_form(project, ref, beds):
-    """One-question-at-a-time e-brochure form. Ends in a WhatsApp to 8736 8736 so Andik can send the brochure and nurture."""
-    bed_opts = "".join('<label><input type="radio" name="beds" value="' + b + '"><span>' + b + '</span></label>' for b in beds)
+def brochure_form(project, ref, beds, dates):
+    """One question at a time: home type, name, WhatsApp, preview date. Ends in a WhatsApp to 8736 8736 (WhatChimp)
+    and a copy to the Make lead webhook (email alert)."""
+    radios = lambda name, items: "".join('<label><input type="radio" name="' + name + '" value="' + v + '"><span>' + v + '</span></label>' for v in items)
     return """<div class="check">
     <form class="lp-steps" data-project='""" + project + """' data-ref='""" + ref + """' novalidate>
-      <p class="lp-prog">Step <b>1</b> of 4</p>
       <div class="lp-step" data-step="1">
-        <label class="lp-q" for="lp-name">What's your name?</label>
-        <div class="field"><input id="lp-name" name="name" autocomplete="given-name" placeholder="e.g. Siti"></div>
+        <p class="lp-q">What kind of home are you looking for?</p>
+        <div class="seg lp-auto">""" + radios("beds", beds) + """</div>
       </div>
       <div class="lp-step" data-step="2" hidden>
-        <p class="lp-q">Hi <span class="lp-nm"></span>, what kind of home are you looking for?</p>
-        <div class="seg lp-auto">""" + bed_opts + """</div>
+        <label class="lp-q" for="lp-name">Great choice. What's your name?</label>
+        <div class="field"><input id="lp-name" name="name" autocomplete="given-name" placeholder="e.g. Siti"></div>
       </div>
       <div class="lp-step" data-step="3" hidden>
-        <label class="lp-q" for="lp-mobile">Your WhatsApp number, so I can send the e-brochure</label>
+        <label class="lp-q" for="lp-mobile">Hi <span class="lp-nm"></span>, what's your WhatsApp number? I'll send the e-brochure there.</label>
         <div class="field"><input id="lp-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="e.g. 9123 4567"></div>
       </div>
       <div class="lp-step" data-step="4" hidden>
-        <p class="lp-q">Would you like to arrange a visit to see the showflat?</p>
-        <div class="seg"><label><input type="radio" name="visit" value="Yes, please arrange a visit"><span>Yes, arrange a visit</span></label><label><input type="radio" name="visit" value="Not yet, brochure first"><span>Not yet, brochure first</span></label></div>
+        <p class="lp-q">When would you like to view the showflat?</p>
+        <div class="seg lp-col">""" + radios("visit", dates) + """</div>
       </div>
       <p class="err" role="alert"></p>
-      <div class="lp-nav"><button class="lp-back" type="button" hidden>Back</button><button class="btn primary lp-next" type="submit">Next</button></div>
+      <div class="lp-nav"><button class="lp-back" type="button" hidden>Back</button><button class="btn primary lp-next" type="submit" hidden>Next</button></div>
       <p class="fine">By sending, you agree that Andik Imran and Mirta Syazanna (PropNex) may contact you on WhatsApp about """ + project + """, in line with the PDPA. No cold calls.</p>
     </form>
     <div class="done" aria-live="polite">
       <h3>Almost done!</h3>
-      <p>Press send in WhatsApp and I'll send you the e-brochure there. If WhatsApp didn't open, tap below.</p>
+      <p>Press send in WhatsApp and your e-brochure comes right back. If WhatsApp didn't open, tap below.</p>
       <a class="btn wa wg-open" href="https://wa.me/6587368736">Open WhatsApp</a>
     </div>
   </div>"""
-
 
 WG_FAQ = [
     ("Is Wynwood Grand an EC?", "Yes. Wynwood Grand is a 99-year leasehold executive condominium by City Developments Limited (CDL) at Woodlands Drive 17, District 25, with 430 homes from three to five bedrooms."),
@@ -204,7 +203,7 @@ WYNWOOD = '''<section class="lp-hero"><img class="lp-hero-bg" src="https://s3.ap
     <p class="lede">Four quick questions and it comes straight to your WhatsApp.</p>
     <ul class="ticks lp-ticks"><li>Floor plans and unit mix</li><li>Site plan and facilities</li><li>Price list as soon as it's released</li></ul>
   </div>
-  ''' + brochure_form("Wynwood Grand", "WG", ['3-bedroom', '4-bedroom', '5-bedroom', 'Not sure yet']) + '''
+  ''' + brochure_form("Wynwood Grand", "WG", ['3-bedroom', '4-bedroom', '5-bedroom', 'Not sure yet'], ['Preview weekend, 11 to 13 Dec', 'A weekday after 11 Dec', 'Weekend of 19 to 20 Dec', 'Brochure first, decide later']) + '''
 </div></section>
 
 <section class="band paper"><div class="wrap prose" style="max-width:860px">
