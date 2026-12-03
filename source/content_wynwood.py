@@ -23,35 +23,64 @@ def seg(name, items):
         '<label><input type="radio" name="' + name + '" value="' + v + '"><span>' + t + '</span></label>' for v, t in items) + '</div>'
 
 
+def brochure_form(project, ref, beds):
+    """One-question-at-a-time e-brochure form. Ends in a WhatsApp to 8736 8736 so Andik can send the brochure and nurture."""
+    bed_opts = "".join('<label><input type="radio" name="beds" value="' + b + '"><span>' + b + '</span></label>' for b in beds)
+    return """<div class="check">
+    <form class="lp-steps" data-project='""" + project + """' data-ref='""" + ref + """' novalidate>
+      <p class="lp-prog">Step <b>1</b> of 4</p>
+      <div class="lp-step" data-step="1">
+        <label class="lp-q" for="lp-name">What's your name?</label>
+        <div class="field"><input id="lp-name" name="name" autocomplete="given-name" placeholder="e.g. Siti"></div>
+      </div>
+      <div class="lp-step" data-step="2" hidden>
+        <p class="lp-q">Hi <span class="lp-nm"></span>, what kind of home are you looking for?</p>
+        <div class="seg lp-auto">""" + bed_opts + """</div>
+      </div>
+      <div class="lp-step" data-step="3" hidden>
+        <label class="lp-q" for="lp-mobile">Your WhatsApp number, so I can send the e-brochure</label>
+        <div class="field"><input id="lp-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="e.g. 9123 4567"></div>
+      </div>
+      <div class="lp-step" data-step="4" hidden>
+        <p class="lp-q">Would you like to arrange a visit to see the showflat?</p>
+        <div class="seg"><label><input type="radio" name="visit" value="Yes, please arrange a visit"><span>Yes, arrange a visit</span></label><label><input type="radio" name="visit" value="Not yet, brochure first"><span>Not yet, brochure first</span></label></div>
+      </div>
+      <p class="err" role="alert"></p>
+      <div class="lp-nav"><button class="lp-back" type="button" hidden>Back</button><button class="btn primary lp-next" type="submit">Next</button></div>
+      <p class="fine">By sending, you agree that Andik Imran and Mirta Syazanna (PropNex) may contact you on WhatsApp about """ + project + """, in line with the PDPA. No cold calls.</p>
+    </form>
+    <div class="done" aria-live="polite">
+      <h3>Almost done!</h3>
+      <p>Press send in WhatsApp and I'll send you the e-brochure there. If WhatsApp didn't open, tap below.</p>
+      <a class="btn wa wg-open" href="https://wa.me/6587368736">Open WhatsApp</a>
+    </div>
+  </div>"""
+
+
 WG_FAQ = [
     ("Is Wynwood Grand an EC?", "Yes. Wynwood Grand is a 99-year leasehold executive condominium by City Developments Limited (CDL) at Woodlands Drive 17, District 25, with 430 homes from three to five bedrooms."),
     ("When is the preview and when can I book?", "The preview is scheduled from 11 December 2026 and booking is targeted for 16 January 2027. The developer can move these dates, so I'll message you if anything changes."),
-    ("How much are the units?", "Prices are released at the preview. Book a slot or WhatsApp me and I'll send you the price list as soon as it's out, together with what your HDB sale could fund."),
+    ("How much are the units?", "Prices are released at the preview. Get the e-brochure and I'll send you the price list as soon as it's out, together with what your HDB sale could fund."),
     ("I own an HDB flat. Can I still buy?", "Usually yes, if you've finished your MOP and meet the EC rules. You keep living in your flat while Wynwood Grand is built, then sell it within 6 months of collecting your EC keys. We plan that sale early so you move once."),
     ("What is the income ceiling for an EC?", "$16,000 a month for the household when you buy from the developer. If you're above it, tell me and we'll look at other options together."),
     ("Do I pay you anything?", "No. For new launches the developer pays my commission, so my help costs you nothing, including the planning of your HDB sale timeline."),
     ("Is this the developer's official website?", "No. This page is by Andik Imran of PropNex Realty. It's here to help HDB families decide whether Wynwood Grand fits them, and to book a preview with someone who'll do the numbers with them."),
 ]
 
-WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
-  <div class="hero-copy">
+WYNWOOD = '''<section class="lp-hero"><img class="lp-hero-bg" src="https://s3.ap-southeast-1.amazonaws.com/propnex-xserver-img/pnimgs/fileservice/origin-file/1013566/admin-property/2612/1013566-admin-property-1796190758-image2.jpg" alt="Wynwood Grand pool and blocks, artist's impression" fetchpriority="high"><div class="wrap"><div class="lp-hero-copy">
     <p class="kicker">New EC by CDL · Woodlands Drive 17</p>
     <h1>Wynwood Grand EC. <em>Upgrade now, stay in your HDB while it's built.</em></h1>
-    <p class="lede">Planning to move from your HDB to Wynwood Grand? Before the preview, I'll check you're eligible, work out what your HDB sale can pay for and book your slot. You walk into the showflat already knowing your budget.</p>
+    <p class="lede">Planning to move from your HDB to Wynwood Grand? Get the e-brochure on WhatsApp, then I'll check you're eligible and work out what your HDB sale can pay for, so you walk into the showflat already knowing your budget.</p>
     <div class="btns">
-      <a class="btn primary" href="#book">''' + CHAT + '''Book a preview slot</a>
+      <a class="btn primary" href="#book">''' + CHAT + '''Get the e-brochure</a>
     </div>
     <ul class="wg-dates">
       <li><span>Preview</span><b>11 Dec 2026</b></li>
       <li><span>Booking (target)</span><b>16 Jan 2027</b></li>
       <li><span>Est. completion</span><b>2030</b></li>
     </ul>
-  </div>
-  <div class="door-wrap">
-    <div class="door">{{PIC:andik-mirta-hero.webp|Andik Imran and Mirta Syazanna, PropNex}}<p class="ph">Andik &amp; Mirta</p></div>
-    <div class="door-tag"><b>100+</b><span>HDB families helped to sell, buy and upgrade</span></div>
-  </div>
-</div>[[SKYLINE]]</section>
+    <p class="lp-by">With Andik &amp; Mirta, PropNex · 100+ HDB families helped since 2019</p>
+  </div></div><p class="lp-ai">Artist's impression</p></section>
 
 <section class="band paper"><div class="wrap">
   <div class="section-head"><h2>Wynwood Grand at a glance</h2><p class="lede">A 430-home executive condo in Woodlands South, with 3- to 5-bedroom layouts made for growing families.</p></div>
@@ -61,10 +90,14 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
     <div class="card"><span>Tenure</span><b>99 years</b><p>Executive condominium</p></div>
     <div class="card"><span>Location</span><b>D25</b><p>Woodlands Drive 17, near Woodlands South MRT</p></div>
   </div>
+  <div class="grid g2 lp-gallery">
+    <figure><img src="https://s3.ap-southeast-1.amazonaws.com/propnex-xserver-img/pnimgs/fileservice/origin-file/1013566/admin-property/2612/1013566-admin-property-1796190736-image.jpg" alt="Wynwood Grand arrival drop-off, artist's impression" loading="lazy"><figcaption>Arrival court · artist's impression</figcaption></figure>
+    <figure><img src="https://s3.ap-southeast-1.amazonaws.com/propnex-xserver-img/pnimgs/fileservice/origin-file/1013566/admin-property/2612/1013566-admin-property-1796190758-image2.jpg" alt="Wynwood Grand pool deck, artist's impression" loading="lazy"><figcaption>Pool deck · artist's impression</figcaption></figure>
+  </div>
   <div class="split" style="margin-top:48px;align-items:start">
     <div>
       <h3>Unit mix</h3>
-      <p>Most homes are 3-bedroom + study and 4-bedroom layouts, the sizes most HDB upgraders are looking for. Prices are released at the preview. Book a slot and I'll send you the price list the moment it's out.</p>
+      <p>Most homes are 3-bedroom + study and 4-bedroom layouts, the sizes most HDB upgraders are looking for. Prices are released at the preview. Get the e-brochure and I'll send you the price list the moment it's out.</p>
     </div>
     <div>
       <table class="tbl stack"><thead><tr><th>Type</th><th class="num">Size (sqft)</th><th class="num">Homes</th></tr></thead>
@@ -89,7 +122,7 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
     <div><span class="letter">F</span><h3>Four years covered</h3><p>Four years of the new loan covered by CPF and your sale buffer.</p></div>
     <div><span class="letter">E</span><h3>Even if rates rise</h3><p>Repayments tested at higher rates, so a hike doesn't hurt.</p></div>
   </div>
-  <div class="btns"><a class="btn primary" href="#book">''' + CHAT + '''Book a preview slot</a></div>
+  <div class="btns"><a class="btn primary" href="#book">''' + CHAT + '''Get the e-brochure</a></div>
   <p class="fine" style="margin-top:18px">A planning framework, not a guarantee. Your numbers depend on your sale price, loan and CPF.</p>
 </div></section>
 
@@ -120,7 +153,7 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
     <div class="wg-result" aria-live="polite" hidden>
       <p class="wg-verdict"></p>
       <ul class="wg-notes"></ul>
-      <a class="btn primary wg-send" href="#book">''' + CHAT + '''Book my preview slot</a>
+      <a class="btn primary wg-send" href="#book">''' + CHAT + '''Get the e-brochure</a>
       <button class="wg-again" type="button">Start again</button>
     </div>
   </div>
@@ -134,11 +167,12 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
     <li><p class="when">2027 to 2030 · Construction</p><h3>Stay in your HDB</h3><p>Progressive payments start small and rise as the project is built. Your family's routine doesn't change.</p></li>
     <li class="key"><p class="when">About 2030 · Keys</p><h3>Collect your keys, then sell your HDB</h3><p>You have 6 months from key collection. We start preparing the sale early so your proceeds land when you need them and you move only once.</p></li>
   </ol>
-  <div class="btns"><a class="btn primary" href="#book">''' + CHAT + '''Book a preview slot</a></div>
+  <div class="btns"><a class="btn primary" href="#book">''' + CHAT + '''Get the e-brochure</a></div>
 </div></section>
 
 <section class="band paper"><div class="wrap">
   <div class="section-head"><h2>Location</h2><p class="lede">Woodlands South: quieter streets, good schools and the Thomson-East Coast Line at your doorstep.</p></div>
+  <div class="lp-map"><iframe title="Map of Wynwood Grand, 21 Woodlands Drive 17" src="https://maps.google.com/maps?q=21+Woodlands+Drive+17,+Singapore+738940&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   <div class="grid g3">
     <div class="card"><h3>Getting around</h3><p>Woodlands South MRT (TEL) is a short walk away. One stop to Woodlands MRT and Causeway Point, with the RTS Link to Johor Bahru at Woodlands North.</p></div>
     <div class="card"><h3>Schools</h3><p>Innova, Woodgrove and Si Ling Primary are nearby, and Singapore Sports School is close by.</p></div>
@@ -160,47 +194,17 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
       <li>We meet you at the showflat and walk you through it</li>
       <li>No fee for you: the developer pays our commission</li>
     </ul>
-    <div class="btns"><a class="btn primary" href="#book">''' + CHAT + '''Book a preview slot</a></div>
+    <div class="btns"><a class="btn primary" href="#book">''' + CHAT + '''Get the e-brochure</a></div>
   </div>
 </div></section>
 
 <section class="band dark" id="book"><div class="wrap split" style="align-items:start">
   <div>
-    <h2>Book your Wynwood Grand preview</h2>
-    <p class="lede">Tell me when suits you and where you live now. I'll confirm your slot on WhatsApp and send the price list once it's out.</p>
+    <h2>Get the Wynwood Grand e-brochure</h2>
+    <p class="lede">Four quick questions and it comes straight to your WhatsApp.</p>
+    <ul class="ticks lp-ticks"><li>Floor plans and unit mix</li><li>Site plan and facilities</li><li>Price list as soon as it's released</li></ul>
   </div>
-  <div class="check">
-    <h3>Preview booking</h3>
-    <form class="wg-book" data-project="Wynwood Grand" data-ref="WG" novalidate>
-      <div class="row2">
-        <div class="field"><label for="wg-name">Your name</label><input id="wg-name" name="name" autocomplete="given-name" required></div>
-        <div class="field"><label for="wg-mobile">WhatsApp number</label><input id="wg-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="e.g. 9123 4567" required></div>
-      </div>
-      <div class="field"><label for="wg-when">When would you like to visit?</label>
-        <select id="wg-when" name="when">
-          <option>Preview weekend (Fri 11 to Sun 13 Dec)</option>
-          <option>Weekday after the preview opens</option>
-          <option>The following weekend (19 to 20 Dec)</option>
-          <option>Send me the price list first</option>
-        </select></div>
-      <div class="row2">
-        <div class="field"><label for="wg-home">Where do you live now?</label>
-          <select id="wg-home" name="home">
-            <option>3-room HDB</option><option selected>4-room HDB</option><option>5-room HDB</option><option>Executive HDB</option>
-            <option>Condo or EC</option><option>Renting</option><option>With parents</option>
-          </select></div>
-        <div class="field"><label for="wg-estate">Estate <span class="hint">(optional)</span></label><input id="wg-estate" name="estate" placeholder="e.g. Yishun"></div>
-      </div>
-      <p class="err" role="alert"></p>
-      <button class="btn primary" type="submit">''' + CHAT + '''Book my slot on WhatsApp</button>
-      <p class="fine">This opens WhatsApp with your details filled in. By sending, you agree that Andik Imran and Mirta Syazanna (PropNex) may contact you on WhatsApp about Wynwood Grand, in line with the PDPA. No cold calls.</p>
-    </form>
-    <div class="done" aria-live="polite">
-      <h3>Almost done!</h3>
-      <p>Press send in WhatsApp and I'll confirm your slot. If WhatsApp didn't open, tap below.</p>
-      <a class="btn wa wg-open" href="https://wa.me/6587368736">''' + CHAT + '''Open WhatsApp</a>
-    </div>
-  </div>
+  ''' + brochure_form("Wynwood Grand", "WG", ['3-bedroom', '4-bedroom', '5-bedroom', 'Not sure yet']) + '''
 </div></section>
 
 <section class="band paper"><div class="wrap prose" style="max-width:860px">
@@ -212,7 +216,7 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
 WYNWOOD_PAGES = [
     dict(key="wynwood", url="/new-launch/wynwood-grand", file="new-launch/wynwood-grand.html",
          h1_short="Wynwood Grand EC", crumbs=[("newlaunch", "New launch")],
-         title="Wynwood Grand EC | Preview 11 Dec, Eligibility & Booking | Andik Imran",
-         desc="Wynwood Grand EC by CDL at Woodlands Drive 17: 430 homes, 3 to 5 bedrooms. Check your EC eligibility, plan your HDB sale and book a preview slot.",
+         title="Wynwood Grand EC | E-Brochure, Floor Plans & Eligibility | Andik Imran",
+         desc="Wynwood Grand EC by CDL at Woodlands Drive 17: 430 homes, 3 to 5 bedrooms. Get the e-brochure and floor plans on WhatsApp and check your EC eligibility.",
          body=WYNWOOD, faq=WG_FAQ, scripts=["launch.js"], landing=True),
 ]

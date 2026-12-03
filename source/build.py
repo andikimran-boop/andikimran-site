@@ -83,7 +83,7 @@ def landing_header(cur_file):
     return f'''<header class="top lp-top"><div class="wrap">
   <span class="brand">Andik Imran<small>Property Consultant · PropNex</small></span>
   <span class="brand-pnx"><img src="{img_src("propnex-logo.png", cur_file)}" alt="PropNex Realty" height="28"><span>PropNex</span></span>
-  <a class="btn primary lp-cta" href="#book">Book a preview slot</a>
+  <a class="btn primary lp-cta" href="#book">Get the e-brochure</a>
 </div></header>'''
 
 
@@ -95,7 +95,7 @@ def landing_footer(cur_file):
     Not the developer's official website. General information only, not legal, tax or financial advice. © 2026 Andik Imran.
   </div>
 </div></footer>
-<a class="lp-sticky" href="#book">Book a preview slot</a>'''
+<a class="lp-sticky" href="#book">Get the e-brochure</a>'''
 
 
 def footer(cur_file):

@@ -72,26 +72,51 @@
     box.querySelector('.wg-again').addEventListener('click', () => { elig.reset(); box.hidden = true; elig.hidden = false; });
   }
 
-  // ---------- preview booking
-  const book = document.querySelector('form.wg-book');
-  if (book) {
-    const err = book.querySelector('.err');
-    const done = book.parentElement.querySelector('.done');
-    book.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const v = (n) => (book.elements[n] ? book.elements[n].value.trim() : '');
-      const mobile = v('mobile').replace(/\D/g, '').replace(/^65(?=\d{8}$)/, '');
-      if (!v('name')) { err.textContent = 'Please tell me your name.'; book.elements.name.focus(); return; }
-      if (!/^[89]\d{7}$/.test(mobile)) { err.textContent = 'Please enter a Singapore mobile number (8 digits, starting with 8 or 9).'; book.elements.mobile.focus(); return; }
+  // ---------- e-brochure form: one question at a time, ends in WhatsApp to 8736 8736
+  const steps = document.querySelector('form.lp-steps');
+  if (steps) {
+    const err = steps.querySelector('.err');
+    const done = steps.parentElement.querySelector('.done');
+    const prog = steps.querySelector('.lp-prog b');
+    const back = steps.querySelector('.lp-back');
+    const next = steps.querySelector('.lp-next');
+    const all = [...steps.querySelectorAll('.lp-step')];
+    let cur = 1;
+    const val = (n) => { const el = steps.elements[n]; if (!el) return ''; if (el.value !== undefined && !(el instanceof RadioNodeList)) return el.value.trim(); const c = steps.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ''; };
+    const first = () => val('name').split(' ')[0];
+    const show = (n) => {
+      cur = n;
+      all.forEach((s) => { s.hidden = Number(s.dataset.step) !== n; });
+      prog.textContent = n; back.hidden = n === 1;
+      next.textContent = n === 4 ? 'Send me the e-brochure' : 'Next';
+      steps.querySelector('.lp-nm').textContent = first();
       err.textContent = '';
-      const msg = 'Hi Andik, I\'m ' + v('name') + '. I\'d like to book a ' + PROJECT + ' preview slot.\n' +
-        'When: ' + v('when') + '\n' +
-        'Living in: ' + v('home') + (v('estate') ? ' in ' + v('estate') : '') + '\n' +
+      const f = steps.querySelector('.lp-step[data-step="' + n + '"] input:not([type=radio])'); if (f) f.focus();
+    };
+    const mobile = () => val('mobile').replace(/\D/g, '').replace(/^65(?=\d{8}$)/, '');
+    const check = (n) => {
+      if (n === 1 && !val('name')) return 'Please tell me your name.';
+      if (n === 2 && !val('beds')) return 'Please pick one.';
+      if (n === 3 && !/^[89]\d{7}$/.test(mobile())) return 'Please enter a Singapore mobile number (8 digits, starting with 8 or 9).';
+      if (n === 4 && !val('visit')) return 'Please pick one.';
+      return '';
+    };
+    back.addEventListener('click', () => show(cur - 1));
+    steps.querySelectorAll('.lp-auto input').forEach((r) => r.addEventListener('change', () => setTimeout(() => show(3), 180)));
+    steps.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const problem = check(cur);
+      if (problem) { err.textContent = problem; return; }
+      if (cur < 4) { show(cur + 1); return; }
+      const m = mobile();
+      const msg = 'Hi Andik, I\'m ' + val('name') + '. Please send me the ' + PROJECT + ' e-brochure.\n' +
+        'Looking for: ' + val('beds') + '\n' +
+        'Showflat visit: ' + val('visit') + '\n' +
         (checkSummary ? 'My check: ' + checkSummary + '\n' : '') +
-        'My number: ' + mobile.slice(0, 4) + ' ' + mobile.slice(4) + '\n(Ref: ' + ref + ')';
+        'My number: ' + m.slice(0, 4) + ' ' + m.slice(4) + '\n(Ref: ' + ref + ')';
       const url = waLink(msg);
-      track('launch_preview');
-      book.style.display = 'none';
+      track('launch_brochure');
+      steps.style.display = 'none';
       if (done) { done.classList.add('show'); done.querySelector('.wg-open').href = url; }
       location.href = url;
     });
