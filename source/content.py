@@ -13,8 +13,11 @@ SITE = {
         "https://www.tiktok.com/@andikimran",
         "https://www.google.com/maps?cid=16863621726073548887",
     ],
-    # TODO(Andik): paste your GA4 snippet here when ready (leave empty to skip)
-    "analytics": "",
+    # Google Tag Manager container (Andik, 3 Dec 2026). Lead forms push {event: "generate_lead", lead_method: ...} to dataLayer.
+    "analytics": """<!-- Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NSGKZRQ4');</script>
+<!-- End Google Tag Manager -->""",
     "llms": """# Andik Imran — property agent, Singapore
 
 > Andik Imran is a PropNex property agent (Associate Group Director, CEA Reg. R061801F) in Singapore. Agent since 2019, 100+ families helped to sell, buy and rent, 65+ five-star Google reviews. He helps people buy, sell and rent homes across Singapore, in English and Malay: first-time buyers, HDB upgraders, new launch buyers and rightsizers, and he specialises in complicated cases: inherited flats and faraid, estate sales, divorce and rightsizing. He works with his wife Mirta Syazanna (CEA Reg. R070524E) as Homes with AIMS. Contact: WhatsApp +65 8736 8736.
@@ -25,6 +28,7 @@ SITE = {
 - [Free property report](https://andikimran.com/sale-check): free estimate of sale price and cash proceeds via WhatsApp
 - [New launch](https://andikimran.com/new-launch): planning an HDB-to-condo/EC upgrade
 - [Wynwood Grand EC](https://andikimran.com/new-launch/wynwood-grand): CDL's Woodlands Drive 17 EC, eligibility check and preview booking
+- [Chencharu Central Residences](https://andikimran.com/new-launch/chencharu-central-residences): integrated Yishun condo at Chencharu Close, ABSD check and preview booking
 - [Reviews](https://andikimran.com/reviews): client stories and Google reviews
 - [About](https://andikimran.com/about): background and credentials
 - [Malay property agent](https://andikimran.com/malay-property-agent): Malay-speaking help for buying, selling, upgrading and faraid cases
@@ -565,7 +569,8 @@ NEW_LAUNCH = '''<section class="article-head"><div class="wrap split">
   </div>
 </div></section>
 <section class="band paper" style="padding-top:0"><div class="wrap">
-  <a class="card situation wg-launch" href="{{L:wynwood}}"><p class="who">Launching now · Preview 11 Dec 2026</p><h3>Wynwood Grand EC, Woodlands</h3><p>CDL's 430-home executive condo near Woodlands South MRT. Check your eligibility, plan your HDB sale and book a preview slot.</p><span class="more">See Wynwood Grand →</span></a>
+  <div class="grid g2"><a class="card situation wg-launch" href="{{L:wynwood}}"><p class="who">Launching now · Preview 11 Dec 2026</p><h3>Wynwood Grand EC, Woodlands</h3><p>CDL's 430-home executive condo near Woodlands South MRT. Check your eligibility, plan your HDB sale and book a preview slot.</p><span class="more">See Wynwood Grand →</span></a>
+  <a class="card situation wg-launch" href="{{L:chencharu}}"><p class="who">Coming soon · Preview 16 Jan 2027</p><h3>Chencharu Central Residences, Yishun</h3><p>An 875-home integrated condo near Khatib MRT, with a bus interchange and hawker centre planned downstairs. Check ABSD and book a preview.</p><span class="more">See Chencharu Central →</span></a></div>
 </div></section>
 <section class="band"><div class="wrap split rev">
   <div class="prose">
@@ -874,6 +879,7 @@ from content_extra import EXTRA_PAGES
 from content_estates import ESTATE_PAGES, ESTATES
 from content_malay import MALAY_PAGES
 from content_wynwood import WYNWOOD_PAGES
+from content_chencharu import CHENCHARU_PAGES
 from content_articles import ARTICLES
 
 import datetime as _dt
@@ -898,9 +904,9 @@ _cards = "".join(
 for _p in PAGES:
     if _p["key"] == "guides":
         _p["body"] = _p["body"].replace("[[ARTICLES]]", ('  <h2 style="margin-top:56px">Latest articles</h2>\n  <div class="grid g3" style="margin-top:20px">' + _cards + '</div>\n') if ARTICLES else "")
-for _p in WYNWOOD_PAGES:
+for _p in WYNWOOD_PAGES + CHENCHARU_PAGES:
     _p["body"] = _p["body"].replace("[[SKYLINE]]", SKYLINE)
-PAGES[-1:-1] = EXTRA_PAGES + ESTATE_PAGES + MALAY_PAGES + WYNWOOD_PAGES + ARTICLE_PAGES
+PAGES[-1:-1] = EXTRA_PAGES + ESTATE_PAGES + MALAY_PAGES + WYNWOOD_PAGES + CHENCHARU_PAGES + ARTICLE_PAGES
 
 for _p in PAGES:
     _p["body"] = _p["body"].replace("{{GR}}", SITE["google_reviews"])

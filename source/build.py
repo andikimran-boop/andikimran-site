@@ -304,7 +304,7 @@ def main():
     here = os.path.dirname(__file__)
     for name in os.listdir(os.path.join(here, "img")):
         shutil.copy(os.path.join(here, "img", name), os.path.join(OUT, "img", name))
-    for a in ["site.css", "site.js", "calc.js", "wynwood.js", "favicon.svg"]:
+    for a in ["site.css", "site.js", "calc.js", "launch.js", "favicon.svg"]:
         shutil.copy(os.path.join(here, a), os.path.join(OUT, "assets", a))
     for p in PAGES:
         dest = os.path.join(OUT, p["file"])

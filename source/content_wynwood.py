@@ -92,7 +92,7 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
     <div><span class="letter">F</span><h3>Four years covered</h3><p>Four years of the new loan covered by CPF and your sale buffer.</p></div>
     <div><span class="letter">E</span><h3>Even if rates rise</h3><p>Repayments tested at higher rates, so a hike doesn't hurt.</p></div>
   </div>
-  <div class="btns"><a class="btn ghost" href="{{L:safe}}">How the SAFE plan works</a></div>
+  <div class="btns"><a class="btn ghost" href="{{L:safe}}">How the SAFE plan works</a><a class="btn ghost" href="{{L:chencharu}}">Compare: Chencharu Central Residences</a></div>
   <p class="fine" style="margin-top:18px">A planning framework, not a guarantee. Your numbers depend on your sale price, loan and CPF.</p>
 </div></section>
 
@@ -175,7 +175,7 @@ WYNWOOD = '''<section class="hero wg-hero"><div class="wrap hero-grid">
   </div>
   <div class="check">
     <h3>Preview booking</h3>
-    <form class="wg-book" novalidate>
+    <form class="wg-book" data-project="Wynwood Grand" data-ref="WG" novalidate>
       <div class="row2">
         <div class="field"><label for="wg-name">Your name</label><input id="wg-name" name="name" autocomplete="given-name" required></div>
         <div class="field"><label for="wg-mobile">WhatsApp number</label><input id="wg-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="e.g. 9123 4567" required></div>
@@ -218,5 +218,5 @@ WYNWOOD_PAGES = [
          h1_short="Wynwood Grand EC", crumbs=[("newlaunch", "New launch")],
          title="Wynwood Grand EC | Preview 11 Dec, Eligibility & Booking | Andik Imran",
          desc="Wynwood Grand EC by CDL at Woodlands Drive 17: 430 homes, 3 to 5 bedrooms. Check your EC eligibility, plan your HDB sale and book a preview slot.",
-         body=WYNWOOD, faq=WG_FAQ, scripts=["wynwood.js"]),
+         body=WYNWOOD, faq=WG_FAQ, scripts=["launch.js"]),
 ]

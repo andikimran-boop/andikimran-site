@@ -71,7 +71,7 @@
         language: 'en', situation: v('why'), page: 'andikimran.com | ' + source + ' | ' + location.href
       });
       try { fetch(LEAD_WEBHOOK, { method: 'POST', mode: 'no-cors', body }); } catch (x) {}
-      if (window.gtag) { try { window.gtag('event', 'generate_lead', { method: 'property_report' }); } catch (x) {} }
+      try { (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', lead_method: 'property_report', lead_source: source }); } catch (x) {}
       form.style.display = 'none';
       if (done) { done.classList.add('show'); done.querySelector('h3').textContent = 'On its way, ' + v('name').split(' ')[0] + '!'; }
     });
