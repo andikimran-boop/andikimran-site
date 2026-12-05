@@ -242,6 +242,22 @@ def page_schema(p):
             "image": DOMAIN + "/img/og-andik-imran.jpg",
             "inLanguage": "en-SG",
         })
+    if p.get("video"):
+        v = p["video"]
+        vo = {
+            "@type": "VideoObject",
+            "name": v["title"],
+            "description": v["desc"],
+            "thumbnailUrl": "https://i.ytimg.com/vi/" + v["id"] + "/hqdefault.jpg",
+            "uploadDate": v["uploaded"],
+            "contentUrl": "https://www.youtube.com/watch?v=" + v["id"],
+            "embedUrl": "https://www.youtube-nocookie.com/embed/" + v["id"],
+            "author": {"@id": DOMAIN + "/#andik"},
+            "inLanguage": "en-SG",
+        }
+        if v.get("duration"):
+            vo["duration"] = v["duration"]
+        graph.append(vo)
     if p.get("faq"):
         graph.append({
             "@type": "FAQPage",
@@ -261,12 +277,21 @@ def faq_html(faq):
     return "".join(out)
 
 
+def video_html(v):
+    t = html.escape(v["title"])
+    return (f'<div class="lp-video"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{t}" loading="lazy" '
+            'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+            'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>')
+
+
 def render(p):
     f = p["file"]
     url = DOMAIN + p["url"]
     body = p["body"]
     if p.get("faq"):
         body = body.replace("[[FAQ]]", faq_html(p["faq"]))
+    if p.get("video"):
+        body = body.replace("[[VIDEO]]", video_html(p["video"]))
     body = fill(body, f)
     robots = '<meta name="robots" content="noindex">' if p.get("noindex") else '<meta name="robots" content="index,follow,max-image-preview:large">'
     analytics = SITE["analytics"] if MODE == "prod" else ""

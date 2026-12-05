@@ -102,6 +102,12 @@ WYNWOOD = '''<section class="lp-hero"><img class="lp-hero-bg" src="https://s3.ap
   </div>
 </div></section>
 
+<section class="band"><div class="wrap" style="max-width:900px">
+  <div class="section-head"><p class="kicker">Video walkthrough</p><h2>Wynwood Grand: the price I'd book at, and when I'd walk away</h2><p class="lede">EC rules for HDB owners, the deferred payment scheme, my price estimates by unit size, and who this project suits. Prices in the video are my estimates; the official price list is released on 14 and 15 January 2027.</p></div>
+  [[VIDEO]]
+  <div class="btns"><a class="btn primary" href="#book">''' + CHAT + '''Get the e-brochure</a></div>
+</div></section>
+
 <section class="band dark"><div class="wrap">
   <p class="kicker">Why an EC suits HDB upgraders</p>
   <div class="section-head"><h2>Book now, keep your home, move once.</h2><p class="lede">An EC is the one upgrade where you don't have to sell first and rent in between.</p></div>
@@ -213,5 +219,8 @@ WYNWOOD_PAGES = [
          h1_short="Wynwood Grand EC", crumbs=[("newlaunch", "New launch")],
          title="Wynwood Grand EC | Showflat 11 Dec, E-Brochure & Floor Plans | Andik Imran",
          desc="Wynwood Grand EC by CDL at Woodlands Drive 17: 430 homes, 3 to 5 bedrooms. Get the e-brochure and floor plans on WhatsApp and check your EC eligibility.",
-         body=WYNWOOD, faq=WG_FAQ, scripts=["launch.js"], landing=True),
+         body=WYNWOOD, faq=WG_FAQ,
+         video=dict(id="EYxHudL7t_Q", uploaded="2026-12-04T12:00:00+08:00",
+                    title="Wynwood Grand EC: The Price I'd Book At (and When I'd Walk Away)",
+                    desc="Andik Imran (PropNex) on Wynwood Grand EC in Woodlands: EC rules for HDB owners, the deferred payment scheme, estimated prices for 3- to 5-bedroom units, cash and CPF needed, and who it suits."), scripts=["launch.js"], landing=True),
 ]
