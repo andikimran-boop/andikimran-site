@@ -220,7 +220,7 @@ WYNWOOD_PAGES = [
          title="Wynwood Grand EC | Showflat 11 Dec, E-Brochure & Floor Plans | Andik Imran",
          desc="Wynwood Grand EC by CDL at Woodlands Drive 17: 430 homes, 3 to 5 bedrooms. Get the e-brochure and floor plans on WhatsApp and check your EC eligibility.",
          body=WYNWOOD, faq=WG_FAQ,
-         video=dict(id="EYxHudL7t_Q", uploaded="2026-12-04T12:00:00+08:00",
+         video=dict(id="EYxHudL7t_Q", duration="PT7M13S", uploaded="2026-12-04T12:00:00+08:00",
                     title="Wynwood Grand EC: The Price I'd Book At (and When I'd Walk Away)",
                     desc="Andik Imran (PropNex) on Wynwood Grand EC in Woodlands: EC rules for HDB owners, the deferred payment scheme, estimated prices for 3- to 5-bedroom units, cash and CPF needed, and who it suits."), scripts=["launch.js"], landing=True),
 ]
