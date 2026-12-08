@@ -1,6 +1,8 @@
 # Short lease calculator: CPF, loan and EHG pro-rated when the lease can't cover the youngest buyer to age 95.
 from content import sale_check_form, CHAT, UPDATED
 
+LEASE95_UPDATED = "8 December 2026"  # change when the rules are re-checked
+
 LEASE95_FAQ = [
     ("How is the pro-ration worked out?",
      "Pro-ration = (remaining lease − 20) ÷ (95 − youngest buyer's age − 20), capped at 100%. "
@@ -21,6 +23,7 @@ LEASE95 = '''<section class="article-head"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{{L:home}}">Home</a> / <a href="{{L:calculator}}">Loan calculator</a> / Short lease</nav>
   <h1>Lease can't cover you to 95? See the cash you'll really need.</h1>
   <p class="lede">When an older flat's remaining lease can't cover the youngest buyer to age 95, your CPF, HDB loan and EHG are all pro-rated. This shows the cash you pay upfront, and the month you start paying instalments in cash.</p>
+  <p class="hint" style="margin:14px 0 0">Last updated ''' + LEASE95_UPDATED + ''' · rules checked against HDB, CPF and MAS</p>
 </div></section>
 <section class="band paper" style="padding-top:40px"><div class="wrap calc">
   <form id="l95" novalidate>
@@ -88,7 +91,7 @@ LEASE95 = '''<section class="article-head"><div class="wrap">
     <b>Important: please read</b>
     <ul>
       <li>Estimates for planning only, not a loan offer or financial advice. HDB, CPF and the banks decide your actual figures. Confirm with your HFE letter, the CPF housing usage calculator and a bank in-principle approval.</li>
-      <li>Rules as at ''' + UPDATED + ''': pro-ration = (lease − 20) ÷ (75 − youngest age); CPF limit = lower of price or valuation × pro-ration, covering downpayment, stamp duty and instalments; HDB loan up to 75% × pro-ration, tenure the shortest of 25 years, 65 minus average age, or lease minus 20; bank loan 75% (55% if tenure exceeds 25 years for HDB or 30 for private, or the loan runs past 65) with 5% (10%) minimum cash.</li>
+      <li>Rules as at ''' + LEASE95_UPDATED + ''': pro-ration = (lease − 20) ÷ (75 − youngest age); CPF limit = lower of price or valuation × pro-ration, covering downpayment, stamp duty and instalments; HDB loan up to 75% × pro-ration, tenure the shortest of 25 years, 65 minus average age, or lease minus 20; bank loan 75% (55% if tenure exceeds 25 years for HDB or 30 for private, or the loan runs past 65) with 5% (10%) minimum cash.</li>
       <li>Only the EHG is treated as pro-rated. Grants are assumed to count within the CPF limit. CPF OA balances are pooled across buyers, and OA interest is ignored.</li>
       <li>Private property: using CPF above the limit may also need the Basic Retirement Sum set aside. Not modelled here.</li>
     </ul>
