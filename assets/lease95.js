@@ -137,7 +137,7 @@
       $('r-flags').innerHTML = F.map(([c, t]) => `<div class="flag ${c}">${esc(t)}</div>`).join('');
 
       const later = a.ph.find((p) => p.a > 0 && p.a >= Math.round(a.M) - 1);
-      const msg = `Hi Andik, I used your short lease calculator and would like you to check my numbers.\n\nPrice ${fmt(I.P)}, valuation ${fmt(I.V)}, ${I.L.toFixed(1)} yrs lease left, youngest buyer ${I.age}.\nPro-rated to ${pct(f)}. Cash upfront ${fmt(a.upCash)}${later ? `, full instalment in cash from ${ym(later.from)}` : ''}.`;
+      const msg = `Hi Andik, I used your short lease calculator and would like you to check my numbers.\n\nPrice ${fmt(I.P)},\nValuation ${fmt(I.V)},\n${I.L.toFixed(1)} yrs lease left,\nyoungest buyer ${I.age}.\nPro-rated to ${pct(f)}.\nCash upfront ${fmt(a.upCash)}${later ? `,\nfull instalment in cash from ${ym(later.from)}.` : '.'}`;
       $('r-wa').href = $('r-wa').href.split('?')[0] + '?text=' + encodeURIComponent(msg);
     }
 
