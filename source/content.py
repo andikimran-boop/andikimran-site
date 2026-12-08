@@ -57,6 +57,7 @@ SITE = {
 
 ## Tools
 - [Home loan calculator (TDSR, MSR, LTV, stress test)](https://andikimran.com/loan-calculator)
+- [Short lease calculator (CPF, HDB loan and EHG pro-rated when the lease can't cover age 95)](https://andikimran.com/short-lease-calculator)
 """,
 }
 
@@ -883,6 +884,7 @@ from content_estates import ESTATE_PAGES, ESTATES
 from content_malay import MALAY_PAGES
 from content_wynwood import WYNWOOD_PAGES
 from content_chencharu import CHENCHARU_PAGES
+from content_lease95 import LEASE95_PAGES
 from content_articles import ARTICLES
 
 import datetime as _dt
@@ -909,7 +911,7 @@ for _p in PAGES:
         _p["body"] = _p["body"].replace("[[ARTICLES]]", ('  <h2 style="margin-top:56px">Latest articles</h2>\n  <div class="grid g3" style="margin-top:20px">' + _cards + '</div>\n') if ARTICLES else "")
 for _p in WYNWOOD_PAGES + CHENCHARU_PAGES:
     _p["body"] = _p["body"].replace("[[SKYLINE]]", SKYLINE)
-PAGES[-1:-1] = EXTRA_PAGES + ESTATE_PAGES + MALAY_PAGES + WYNWOOD_PAGES + CHENCHARU_PAGES + ARTICLE_PAGES
+PAGES[-1:-1] = EXTRA_PAGES + LEASE95_PAGES + ESTATE_PAGES + MALAY_PAGES + WYNWOOD_PAGES + CHENCHARU_PAGES + ARTICLE_PAGES
 
 for _p in PAGES:
     _p["body"] = _p["body"].replace("{{GR}}", SITE["google_reviews"])

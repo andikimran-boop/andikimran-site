@@ -316,6 +316,7 @@ CALCULATOR = '''<section class="article-head"><div class="wrap">
       </ul>
       <div class="flag" id="r-flag"></div>
     </div>
+    <div class="flag">Older flat? If the lease can't cover the youngest buyer to 95, use my <a href="{{L:lease95}}" style="color:#9EDCF8">short lease calculator</a> to see the cut to CPF, loan and grants.</div>
     <a class="btn primary" style="width:100%;margin-top:20px" href="{{WA:Hi Andik, I used your loan calculator and would like you to check my numbers.}}">''' + CHAT + '''Ask Andik to check my numbers</a>
   </aside>
 </div>

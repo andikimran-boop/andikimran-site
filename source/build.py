@@ -111,6 +111,7 @@ def footer(cur_file):
     <div><h4>Explore</h4><ul>
       <li><a href="{L("salecheck")}">Free property report</a></li>
       <li><a href="{L("calculator")}">Loan calculator</a></li>
+      <li><a href="{L("lease95")}">Short lease calculator</a></li>
       <li><a href="{L("safe")}">SAFE Upgrading Plan</a></li>
       <li><a href="{L("newlaunch")}">New launch</a></li>
       <li><a href="{L("reviews")}">Reviews</a></li>
@@ -348,7 +349,7 @@ def main():
     here = os.path.dirname(__file__)
     for name in os.listdir(os.path.join(here, "img")):
         shutil.copy(os.path.join(here, "img", name), os.path.join(OUT, "img", name))
-    for a in ["site.css", "site.js", "calc.js", "launch.js", "favicon.svg"]:
+    for a in ["site.css", "site.js", "calc.js", "lease95.js", "launch.js", "favicon.svg"]:
         shutil.copy(os.path.join(here, a), os.path.join(OUT, "assets", a))
     for p in PAGES:
         dest = os.path.join(OUT, p["file"])

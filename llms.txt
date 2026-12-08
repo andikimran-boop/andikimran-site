@@ -34,3 +34,4 @@
 
 ## Tools
 - [Home loan calculator (TDSR, MSR, LTV, stress test)](https://andikimran.com/loan-calculator)
+- [Short lease calculator (CPF, HDB loan and EHG pro-rated when the lease can't cover age 95)](https://andikimran.com/short-lease-calculator)

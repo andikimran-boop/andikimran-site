@@ -369,3 +369,8 @@ footer a:hover{color:#7FD3F7}
 .lp-video iframe{display:block;width:100%;height:100%;border:0}
 .lp-map iframe{display:block;width:100%;height:clamp(300px,42vw,440px);border:0}
 .lp-col label{width:100%}
+
+/* short lease calculator */
+.buyer3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:520px){.buyer3{grid-template-columns:repeat(2,minmax(0,1fr))}.buyer3>.field:first-child{grid-column:1/-1}}
+#r-when li span{line-height:1.35}
