@@ -374,3 +374,15 @@ footer a:hover{color:#7FD3F7}
 .buyer3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:520px){.buyer3{grid-template-columns:repeat(2,minmax(0,1fr))}.buyer3>.field:first-child{grid-column:1/-1}}
 #r-when li span{line-height:1.35}
+
+/* nav dropdown */
+.dd{position:relative}
+.dd summary{list-style:none;cursor:pointer;color:var(--ink);font-size:15.5px;font-weight:500;padding:10px 12px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::after{content:"";width:10px;height:10px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .15s}
+.dd[open] summary::after{transform:rotate(180deg)}
+.dd summary:hover,.dd summary.cur,.dd[open] summary{background:var(--soft);color:var(--forest)}
+.dd-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 18px 34px -18px rgba(11,37,69,.35);display:flex;flex-direction:column;gap:2px;z-index:60}
+.nav .dd-menu a{border-radius:10px;padding:11px 14px}
+@media (max-width:1140px) and (min-width:921px){.dd summary{padding:10px 8px;font-size:15px}}
+@media (max-width:920px){.dd summary{padding:14px 12px;font-size:17px;justify-content:space-between}.dd-menu{position:static;min-width:0;border:0;box-shadow:none;background:none;padding:0 0 6px 14px}}

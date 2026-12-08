@@ -11,6 +11,12 @@
     });
   }
 
+  // calculator dropdown: close on outside click or Escape
+  document.querySelectorAll('.dd').forEach((dd) => {
+    document.addEventListener('click', (e) => { if (dd.open && !dd.contains(e.target)) dd.open = false; });
+    dd.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dd.open) { dd.open = false; dd.querySelector('summary').focus(); } });
+  });
+
   // photos: if one is missing, hide it so the branded frame shows instead of a broken icon
   const hide = (img) => { img.style.display = 'none'; const p = img.parentElement; if (p && (p.classList.contains('pnx') || p.classList.contains('brand-pnx'))) p.classList.add('noimg'); };
   document.querySelectorAll('img').forEach((img) => {

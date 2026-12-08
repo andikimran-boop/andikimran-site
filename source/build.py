@@ -67,6 +67,13 @@ CHAT_ICON = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentCol
 def header(cur_key, cur_file):
     items = []
     for k, label in NAV:
+        if k == "calculator":
+            on = ' class="cur"' if cur_key in ("calculator", "lease95") else ""
+            sub = "".join(
+                f'<a href="{link(sk, cur_file)}"' + (' aria-current="page"' if sk == cur_key else "") + f'>{sl}</a>'
+                for sk, sl in [("calculator", "Loan calculator"), ("lease95", "Short lease calculator")])
+            items.append(f'<details class="dd"><summary{on}>{label}</summary><div class="dd-menu">{sub}</div></details>')
+            continue
         cur = ' aria-current="page"' if (k == cur_key or (k == "guides" and (cur_key.startswith("g-") or cur_key.startswith("e-") or cur_key == "estates"))) else ""
         items.append(f'<a href="{link(k, cur_file)}"{cur}>{label}</a>')
     items.append(f'<a class="btn wa" href="{wa("Hi Andik! I found your website and would like to chat.")}">{CHAT_ICON}8736 8736</a>')
