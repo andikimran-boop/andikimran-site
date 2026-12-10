@@ -19,6 +19,60 @@ from content_extra import tl, table
 
 ARTICLES = [
     dict(
+        slug="couple-buy-jumbo-flat-2026",
+        published="2026-12-10",
+        title="Can a Couple Still Buy a Jumbo HDB Flat After 1 Dec 2026?",
+        desc="Yes. Jumbo flats converted before 1 Dec 2026 can still be sold to couples and singles. The 5-person rule bites later, when you sell. Here's what changed.",
+        h1="Can a couple still buy a jumbo flat after 1 December 2026?",
+        crumb="Couples and jumbo flats",
+        intro="A couple I'm helping nearly gave up their jumbo flat search after the 1 December headlines. Here's what the new rules really mean for them, and for you.",
+        toc=[("answer", "Short answer"), ("story", "The headline that scared them"), ("changed", "What changed on 1 December"),
+             ("still-can", "Why a couple can still buy"), ("catch", "The catch: when you sell"), ("before", "Before you commit"), ("help", "Talk it through")],
+        body="""<div class="answer" id="answer"><b>Short answer</b>Yes. Jumbo flats converted before 1 December 2026 can still be sold to eligible buyers, couples and singles included, with no family-size rule on that sale. The catch comes later: when you sell, your buyer must meet the new rule. For a jumbo flat of 114 sqm or more, that means a household of at least five related people.</div>
+  <h2 id="story">The headline that scared them</h2>
+  <p>A couple I'm working with were searching for a jumbo flat. Then on 1 December, the headlines said jumbo flats now need five people. There are only two of them.</p>
+  <p>For a moment, it looked like their search was over. Apparently, they still can. The new rules are real, but they don't hit every buyer the same way. Here's how I explained it to them.</p>
+  <h2 id="changed">What changed on 1 December</h2>
+  <p>A jumbo flat is what HDB calls a converted flat: two adjoining flats combined into one under the Conversion Scheme. From 1 December 2026, HDB tightened who can buy or create one. For new conversions:</p>
+  <ul>
+    <li><b>114 sqm and above:</b> at least 5 related owners or occupiers.</li>
+    <li><b>Under 114 sqm:</b> at least 2 related owners or occupiers.</li>
+  </ul>
+  <p>"Related" means family: your spouse, children, parents, siblings, and relatives such as grandparents and grandchildren. A single can still qualify by applying together with enough eligible family members. HDB says the aim is to make better use of limited public housing space.</p>
+  <p>Most jumbo flats are on the big side. Based on HDB's figures as reported in the news, there are about 2,600 converted flats in Singapore, and more than nine in ten are 114 sqm or larger. So for most jumbo flats, the 5-person rule is the one that matters.</p>
+  <h2 id="still-can">Why a couple can still buy one</h2>
+  <p>Jumbo flats that were converted before 1 December can still be sold to the existing pool of eligible buyers. That includes couples and singles. There's no family-size rule on that sale.</p>
+  <p>So a couple of two can still buy one, as long as you meet the usual HDB resale conditions. Your HDB Flat Eligibility (HFE) letter will confirm that.</p>
+  <div class="note"><b>Check the flat, not just the headline:</b> the rule that applies depends on when the flat was converted and when the seller bought it. Before you fall in love with a unit, confirm its status with HDB or the seller's agent.</div>
+  <h2 id="catch">The catch: when it's your turn to sell</h2>
+  <p>This is the part most people miss. When you sell, your buyer must meet the new rule. For a jumbo flat of 114 sqm and above, that's a household of 5 related people. Under 114 sqm, it's at least 2.</p>
+  <p>In plain terms: fewer people can buy from you. For a jumbo flat of 114 sqm or more, couples can't buy from you, and singles can't either unless they bring enough family. Your buyer is most likely a bigger or multi-generation family.</p>
+  <p>That doesn't mean don't buy. A jumbo flat can be a wonderful home if the space fits your life. It means you go in with your eyes open, and you think about your exit on day one, not in year ten. A few questions to ask yourselves:</p>
+  <ul>
+    <li><b>How long do we plan to stay?</b> The longer you stay, the more the space is worth to you, and the less the resale pool matters.</li>
+    <li><b>Will our household grow?</b> Kids, or Mak and Abah moving in later, changes how you use the space.</li>
+    <li><b>Who is our buyer when we sell?</b> Picture that family of five, and be ready for the sale to take longer.</li>
+  </ul>
+  <h2 id="before">Before you commit</h2>
+  <ul>
+    <li>Confirm the flat's size in sqm and when it was converted.</li>
+    <li>Get your HFE letter early, so you know you qualify.</li>
+    <li>Plan your stay and your exit together, not separately.</li>
+    <li>Check the latest Conversion Scheme rules on HDB's website for your own case. Rules can change.</li>
+  </ul>
+  <p>So yes, you still can. Just remember the 5-person rule when it's your turn to sell. If you know a couple looking at jumbo flats, send this to them.</p>
+  <h2 id="help">Talk it through</h2>
+  <p>Weighing a jumbo flat against a 5-room or executive flat? My <a href="{{L:g-hdb2hdb}}">HDB to HDB guide</a> walks through the full buying timeline, and my <a href="{{L:safe}}">SAFE check</a> helps you test whether the numbers work before you commit.</p>
+  <div class="note"><b>Already own a jumbo flat?</b> Get a free <a href="{{L:salecheck}}">Sale Check</a> on WhatsApp to see what your flat could sell for, who can buy it under the new rules, and the cash you'd keep. No pressure.</div>""",
+        faq=[
+            ("Can a couple buy a jumbo flat after 1 December 2026?", "Yes, if the flat was converted before 1 December 2026. Those flats can still be sold to eligible buyers, including couples and singles, with no family-size rule on that sale. New conversions from 1 December need at least 5 related owners or occupiers for flats of 114 sqm and above, and at least 2 for smaller ones."),
+            ("Can a single buy a jumbo flat?", "A single can still buy a jumbo flat converted before 1 December 2026 on its next resale. For new conversions, and for later resales, a single must apply together with enough eligible family members to meet the household size for that flat."),
+            ("Who counts as related for the 5-person rule?", "Family members such as your spouse, children, parents and siblings, plus relatives like grandparents and grandchildren. They can be owners or occupiers."),
+            ("Will the new rule affect my jumbo flat's resale?", "Yes. When the next owner sells, their buyer must meet the new household size. For a jumbo flat of 114 sqm or more, that means at least 5 related people, so the pool of possible buyers is smaller. Check HDB's latest Conversion Scheme rules for your own case."),
+        ],
+        related=[("g-hdb2hdb", "HDB to HDB upgrade timeline"), ("safe", "The SAFE plan"), ("salecheck", "Free Sale Check")],
+    ),
+    dict(
         slug="how-long-to-sell-hdb-flat",
         published="2026-12-03",
         title="How Long to Sell an HDB Flat? 2026 Timeline for Upgraders",
