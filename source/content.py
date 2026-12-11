@@ -13,11 +13,8 @@ SITE = {
         "https://www.tiktok.com/@andikimran",
         "https://www.google.com/maps?cid=16863621726073548887",
     ],
-    # Google Tag Manager container (Andik, 3 Dec 2026). Lead forms push {event: "generate_lead", lead_method: ...} to dataLayer.
-    "analytics": """<!-- Google Tag Manager -->
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NSGKZRQ4');</script>
-<!-- End Google Tag Manager -->
+    # GA4 only (G-MQCKYB8YJ7). GTM-NSGKZRQ4 removed 11 Dec 2026: not in Andik's GTM account and it sent to the same GA4 ID. Lead forms call gtag("event","generate_lead").
+    "analytics": """<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MQCKYB8YJ7"></script>
 <script>gtag('js',new Date());gtag('config','G-MQCKYB8YJ7');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{link_url:a.href});});</script>""",
