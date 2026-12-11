@@ -191,6 +191,9 @@ def person_graph():
             "knowsLanguage": ["English", "Malay"],
             "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "CEA-registered salesperson R070524E", "recognizedBy": {"@type": "GovernmentOrganization", "name": "Council for Estate Agencies"}},
             "identifier": {"@type": "PropertyValue", "propertyID": "CEA Registration No.", "value": "R070524E"},
+            "url": "https://mirta.me/",
+            "sameAs": ["https://mirta.me/", "https://www.homeswithaims.com/", "https://www.instagram.com/mirtasyazanna",
+                       "https://www.facebook.com/mirtasyazanna", "https://www.tiktok.com/@mirtasyazanna"],
         },
         {
             "@type": "RealEstateAgent",
