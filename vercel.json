@@ -68,6 +68,26 @@
       "permanent": true
     },
     {
+      "source": "/post/buying-a-home-without-overstretching-safe-framework-singapore",
+      "destination": "/safe-upgrading-plan",
+      "permanent": true
+    },
+    {
+      "source": "/post/why-buying-using-safe-is-often-better-than-waiting",
+      "destination": "/safe-upgrading-plan",
+      "permanent": true
+    },
+    {
+      "source": "/post/pinery-residence-rivelle",
+      "destination": "/new-launch",
+      "permanent": true
+    },
+    {
+      "source": "/post/pinery-residences-floor-plan-layout-review",
+      "destination": "/new-launch",
+      "permanent": true
+    },
+    {
       "source": "/post/:path*",
       "destination": "/guides",
       "permanent": true
